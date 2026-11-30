@@ -1,6 +1,6 @@
 [project]
 name = "persisting"
-version = "0.3.0"
+version = "0.3.1"
 description = "Durable Agent trajectory processing, storage, and query infrastructure"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -58,7 +58,9 @@ before-all = [
 # rustc libstd needs statx (glibc 2.28)
 # and copy_file_range (glibc 2.27). Targeting glibc 2.17 cannot satisfy
 # those refs, so the wheel tag is manylinux_2_28.
-environment = { PATH = "$HOME/.cargo/bin:$PATH" }
+# Override rust-toolchain.toml component auto-installation: the manylinux image
+# already provides cargo-fmt/cargo-clippy binaries outside rustup's component state.
+environment = { PATH = "$HOME/.cargo/bin:$PATH", RUSTUP_TOOLCHAIN = "stable-x86_64-unknown-linux-gnu" }
 
 [tool.cibuildwheel.macos]
 archs = ["arm64"]
