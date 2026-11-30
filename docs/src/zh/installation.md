@@ -20,6 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/DeepLink-org/Persisting/main/script
 ```
 
 在源码目录中，`pip install -e .` 会构建 pChronicle 和 Web 资源。
+源码构建需要 **Rust 1.95 或更新版本（stable）**；仅运行平台 wheel 不需要 Rust。
 `just install-cli` 安装 Rust CLI；构建内嵌 Web 资源需要 Dioxus CLI。
 参见[工程说明](project/engineering.md)。
 

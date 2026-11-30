@@ -5778,7 +5778,7 @@ checksum = "df202b0b0f5b8e389955afd5f27b007b00fb948162953f1db9c70d2c7e3157d7"
 
 [[package]]
 name = "persisting-dlcapt"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "arrow",
@@ -5803,7 +5803,7 @@ dependencies = [
 
 [[package]]
 name = "persisting-pchronicle"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5844,7 +5844,7 @@ dependencies = [
 
 [[package]]
 name = "persisting-pchronicle-cli"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "axum",

@@ -275,3 +275,12 @@ def test_manylinux_glibc_requirement_detects_newer_than_2_28() -> None:
     """
     assert wheel_verify.glibc_requirement(symbols) == (2, 38, 0)
     assert wheel_verify.glibc_requirement(symbols) > wheel_verify.MANYLINUX_MAX_GLIBC
+
+
+def test_toolchain_floor_and_manylinux_override() -> None:
+    """The wheel container must not auto-install repo components over its own tools."""
+    cargo = (ROOT / "Cargo.toml").read_text(encoding="utf-8")
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+
+    assert 'rust-version = "1.95"' in cargo
+    assert 'RUSTUP_TOOLCHAIN = "stable-x86_64-unknown-linux-gnu"' in pyproject

@@ -14,4 +14,32 @@ dldb
 
 The standalone Python package under `persisting/dldb` is distributed under
 its existing MIT license declaration and is excluded from the main Persisting
-Python wheel. Its package metadata identifies its original author.
+Python wheel. Its `pyproject.toml` identifies Kun Cai as the original author.
+The full MIT text and that attribution are preserved in
+`persisting/dldb/LICENSE`. The source metadata does not state a copyright year,
+so no year is asserted here.
+
+jieba-rs and Python jieba dictionary data
+-----------------------------------------
+
+The bundled `dict.txt` is the default dictionary supplied by jieba-rs 0.10.3.
+The jieba-rs upstream project is distributed under the MIT license and carries
+notices for messense and Paul Meng. See `LICENSE.jieba-rs` in this directory.
+
+The dictionary data originates from Python jieba; the upstream v0.39 MIT text
+carries the Sun Junyi copyright notice. See `LICENSE.python-jieba` in this
+directory.
+
+Upstream sources:
+- https://github.com/messense/jieba-rs/tree/v0.10.3
+- https://github.com/fxsjy/jieba/tree/v0.39
+
+prost-build-protox
+------------------
+
+The vendored package under `vendor/prost-build-protox` retains its Apache-2.0
+license declaration. See `vendor/prost-build-protox/LICENSE` and its
+`Cargo.toml`.
+
+External Cargo and PyPI dependencies not vendored in this repository retain
+their respective package licenses and notices.

@@ -20,7 +20,8 @@ curl -fsSL https://raw.githubusercontent.com/DeepLink-org/Persisting/main/script
 ```
 
 From a checkout, `pip install -e .` builds pChronicle and its Web assets.
-`just install-cli` installs the Rust CLI; building embedded Web assets requires
-Dioxus CLI. See [Engineering notes](project/engineering.md).
+Source builds require **Rust 1.95 or newer (stable)**; platform wheels do not
+require Rust. `just install-cli` installs the Rust CLI; building embedded Web
+assets requires Dioxus CLI. See [Engineering notes](project/engineering.md).
 
 Continue with [Explore your first Dataset](pchronicle/get-started.md) or
