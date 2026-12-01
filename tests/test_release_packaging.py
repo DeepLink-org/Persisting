@@ -117,6 +117,30 @@ def test_release_version_rejects_tag_version_mismatch(tmp_path: Path) -> None:
         release_version.validate_versions("v1.2.4", tmp_path)
 
 
+def test_release_version_accepts_registered_milestone_tag(tmp_path: Path) -> None:
+    _write_version_tree(tmp_path, pyproject="0.3.2", cargo="0.3.2", package="0.3.2")
+    assert release_version.validate_versions("v1.0alpha", tmp_path) == "0.3.2"
+
+
+def test_release_version_rejects_milestone_version_mismatch(tmp_path: Path) -> None:
+    _write_version_tree(tmp_path, pyproject="0.3.1", cargo="0.3.1", package="0.3.1")
+    with pytest.raises(release_version.ReleaseValidationError, match="milestone tag"):
+        release_version.validate_versions("v1.0alpha", tmp_path)
+
+
+def test_release_version_checks_sources_before_milestone_mapping(tmp_path: Path) -> None:
+    _write_version_tree(tmp_path, pyproject="0.3.2", cargo="0.3.2", package="0.3.1")
+    with pytest.raises(release_version.ReleaseValidationError, match="do not match"):
+        release_version.validate_versions("v1.0alpha", tmp_path)
+
+
+@pytest.mark.parametrize("tag", ["v0.3.2rc1", "v1.1alpha", "v2.0beta"])
+def test_release_version_rejects_unregistered_prerelease_tags(tmp_path: Path, tag: str) -> None:
+    _write_version_tree(tmp_path, pyproject="0.3.2", cargo="0.3.2", package="0.3.2")
+    with pytest.raises(release_version.ReleaseValidationError, match="stable format"):
+        release_version.validate_versions(tag, tmp_path)
+
+
 def test_release_artifacts_accept_supported_matrix(tmp_path: Path) -> None:
     version = "1.2.3"
     names = [

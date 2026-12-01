@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.2] - 2026-12-01
+
+### Changed
+
+- 统一 Alpha 里程碑 `v1.0alpha`：Python 包与 Rust workspace 版本同步提升至 0.3.2。
+- 发布校验器新增显式里程碑标签映射（`MILESTONE_TAGS`）。`v1.0alpha` 只有在三个版本文件均为 0.3.2 时才通过校验；未登记的预发布标签仍被拒绝，普通稳定标签 `vX.Y.Z` 的校验规则保持不变。
+
+### Documentation and notices
+
+- 变更记录标明 `v1.0alpha` 与包版本 0.3.2 的对应关系，便于从该标签构建的 wheel 回溯源码提交。
+
 ## [0.3.1] - 2026-11-30
 
 ### Changed
