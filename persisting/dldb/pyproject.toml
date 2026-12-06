@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dldb"
 version = "1.0.0"
-description = "A lightweight data storage and retrieval library built on LanceDB and shared file system."
+description = "A lightweight data storage and retrieval library built on LanceDB and Apache Doris."
 authors = [
     { name = "Kun Cai" },
 ]
-keywords = ["distributed query processing", "lance", "LanceDB"]
+keywords = ["distributed query processing", "lance", "LanceDB", "Doris"]
 requires-python = ">=3.10,<3.13"
 license = {text = "MIT"}
 dependencies = [
@@ -20,6 +20,10 @@ dependencies = [
     "sqlglot>=20.0.0,<31",
     "pyarrow>=21.0.0,<24",
     "prometheus-client>=0.20.0",
+    "pymysql>=1.1.0",
+    "requests>=2.31.0",
+    "adbc-driver-flightsql>=1.0.0",
+    "adbc-driver-manager>=1.0.0",
 ]
 
 [project.optional-dependencies]
@@ -33,5 +37,5 @@ Repository = "https://github.com/DeepLink-org/Persisting"
 # Install from this directory: `pip install -e ./persisting/dldb`
 # Maps the top-level import name `dldb` to the files in this folder.
 [tool.setuptools]
-packages = ["dldb"]
-package-dir = {"dldb" = "."}
+packages = ["dldb", "dldb.doris"]
+package-dir = {"dldb" = ".", "dldb.doris" = "doris"}
