@@ -60,24 +60,24 @@ Criterion.rs microbenchmarks and hyperfine lifecycle scenarios are compared
 against `main` in CI; see the [benchmark contract](benchmark/pchronicle/README.md).
 
 <!-- pchronicle-benchmark:start -->
-Latest nightly pChronicle benchmark: `a4b2e240d3d9` on `linux/x86_64` (2026-12-07T03:03:52.689116+00:00).
+Latest nightly pChronicle benchmark: `96fec0282596` on `linux/x86_64` (2026-12-08T03:03:44.488435+00:00).
 
 | Case | Metric | Value |
 |---|---:|---:|
-| `criterion/atif_conversion/parse_corpus` | `latency_median_ns` | 3.099e+06 ns |
-| `criterion/atif_conversion/roundtrip_corpus` | `latency_median_ns` | 4.141e+06 ns |
-| `system/lance_vs_json/lifecycle` | `cold_query_ms` | 1748.717 ms |
-| `system/lance_vs_json/lifecycle` | `get_storyline_full_ms` | 5.331 ms |
-| `system/lance_vs_json/lifecycle` | `replace_storyline_ms` | 26.683 ms |
-| `system/lance_vs_json/selective` | `lance_qps` | 580.7 ops/s |
-| `system/lance_vs_json/group_by` | `lance_qps` | 737.6 ops/s |
+| `criterion/atif_conversion/parse_corpus` | `latency_median_ns` | 4.256e+06 ns |
+| `criterion/atif_conversion/roundtrip_corpus` | `latency_median_ns` | 5.768e+06 ns |
+| `system/lance_vs_json/lifecycle` | `cold_query_ms` | 2176.456 ms |
+| `system/lance_vs_json/lifecycle` | `get_storyline_full_ms` | 7.468 ms |
+| `system/lance_vs_json/lifecycle` | `replace_storyline_ms` | 33.183 ms |
+| `system/lance_vs_json/selective` | `lance_qps` | 468.7 ops/s |
+| `system/lance_vs_json/group_by` | `lance_qps` | 596.2 ops/s |
 | `system/lance_vs_json/summary` | `lance_over_json` | 0.244 ratio |
-| `system/json_streaming_ndjson/json_streaming` | `p95_ms` | 7.996 ms |
-| `system/json_streaming_ndjson/json_streaming` | `rows_s` | 5.355e+05 ops/s |
-| `system/json_streaming_ndjson/json_streaming` | `process_peak_rss_mib` | 49.688 MiB |
-| `hyperfine/lance_vs_json` | `wall_median_seconds` | 23.65 s |
+| `system/json_streaming_ndjson/json_streaming` | `p95_ms` | 10.951 ms |
+| `system/json_streaming_ndjson/json_streaming` | `rows_s` | 3.687e+05 ops/s |
+| `system/json_streaming_ndjson/json_streaming` | `process_peak_rss_mib` | 49.777 MiB |
+| `hyperfine/lance_vs_json` | `wall_median_seconds` | 29.709 s |
 
-[Open the complete benchmark run](https://github.com/DeepLink-org/Persisting/actions/runs/47739709696).
+[Open the complete benchmark run](https://github.com/DeepLink-org/Persisting/actions/runs/47975721434).
 <!-- pchronicle-benchmark:end -->
 
 ## License

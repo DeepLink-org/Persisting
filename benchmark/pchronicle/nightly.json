@@ -14,37 +14,37 @@
           "parse_corpus": {
             "latency_mean_ns": {
               "direction": "lower",
-              "lower": 3077336.3030865164,
+              "lower": 4248406.117768711,
               "source": "criterion",
               "unit": "ns",
-              "upper": 3120620.2027764064,
-              "value": 3098331.7379160696
+              "upper": 4440456.80472707,
+              "value": 4314934.65636054
             },
             "latency_median_ns": {
               "direction": "lower",
-              "lower": 3060129.4523809524,
+              "lower": 4246646.927777778,
               "source": "criterion",
               "unit": "ns",
-              "upper": 3116390.6009523813,
-              "value": 3098646.109848485
+              "upper": 4260864.181547619,
+              "value": 4256253.286363636
             }
           },
           "roundtrip_corpus": {
             "latency_mean_ns": {
               "direction": "lower",
-              "lower": 4108032.897589176,
+              "lower": 5768717.773279422,
               "source": "criterion",
               "unit": "ns",
-              "upper": 4157522.612857639,
-              "value": 4132088.359799085
+              "upper": 5781606.891583463,
+              "value": 5774939.487191438
             },
             "latency_median_ns": {
               "direction": "lower",
-              "lower": 4072792.7416666667,
+              "lower": 5762345.152272727,
               "source": "criterion",
               "unit": "ns",
-              "upper": 4165560.4877320956,
-              "value": 4141112.827020202
+              "upper": 5783663.383458647,
+              "value": 5767803.633928571
             }
           }
         }
@@ -55,31 +55,31 @@
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.11556929200000002
+            "value": 0.1611365783
           },
           "wall_mean_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.11324658514285715
+            "value": 0.1590869060142857
           },
           "wall_median_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.11341870000000001
+            "value": 0.1597085043
           },
           "wall_min_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.11100709600000001
+            "value": 0.1558993973
           },
           "wall_stddev_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.0013458747771845196
+            "value": 0.0018940996356430798
           }
         },
         "json_streaming_ndjson": {
@@ -87,31 +87,31 @@
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.10959209144000001
+            "value": 0.13945060944
           },
           "wall_mean_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.10245405544000001
+            "value": 0.13820903029714288
           },
           "wall_median_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.09961782744
+            "value": 0.13819833244000002
           },
           "wall_min_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.09859432544
+            "value": 0.13734313044000002
           },
           "wall_stddev_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.004580498626394404
+            "value": 0.0007591912052722996
           }
         },
         "lance_vs_json": {
@@ -119,94 +119,36 @@
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 24.025804203019998
+            "value": 29.889972345420002
           },
           "wall_mean_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 23.745139992162855
+            "value": 29.699614972848572
           },
           "wall_median_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 23.64969512902
+            "value": 29.70859981142
           },
           "wall_min_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 23.49141988802
+            "value": 29.54154195742
           },
           "wall_stddev_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.2137307594243507
+            "value": 0.10943363140578417
           }
         }
       },
       "system": {
         "json_streaming_array": {
-          "json_streaming": {
-            "input_buffer_peak_bytes": {
-              "direction": "lower",
-              "source": "custom",
-              "unit": "bytes",
-              "value": 126849.0
-            },
-            "median_allocated_bytes": {
-              "direction": "lower",
-              "source": "custom",
-              "unit": "bytes",
-              "value": 7528691.0
-            },
-            "median_allocations": {
-              "direction": "lower",
-              "source": "custom",
-              "unit": "count",
-              "value": 18362.0
-            },
-            "median_ms": {
-              "direction": "lower",
-              "source": "custom",
-              "unit": "ms",
-              "value": 8.333
-            },
-            "p95_allocated_bytes": {
-              "direction": "lower",
-              "source": "custom",
-              "unit": "bytes",
-              "value": 7528831.0
-            },
-            "p95_allocations": {
-              "direction": "lower",
-              "source": "custom",
-              "unit": "count",
-              "value": 18365.0
-            },
-            "p95_ms": {
-              "direction": "lower",
-              "source": "custom",
-              "unit": "ms",
-              "value": 9.16
-            },
-            "process_peak_rss_mib": {
-              "direction": "lower",
-              "source": "custom",
-              "unit": "MiB",
-              "value": 49.277
-            },
-            "rows_s": {
-              "direction": "higher",
-              "source": "custom",
-              "unit": "ops/s",
-              "value": 453159.0
-            }
-          }
-        },
-        "json_streaming_ndjson": {
           "json_streaming": {
             "input_buffer_peak_bytes": {
               "direction": "lower",
@@ -230,37 +172,95 @@
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 7.052
+              "value": 12.07
             },
             "p95_allocated_bytes": {
               "direction": "lower",
               "source": "custom",
               "unit": "bytes",
-              "value": 7528891.0
+              "value": 7528979.0
             },
             "p95_allocations": {
               "direction": "lower",
               "source": "custom",
               "unit": "count",
-              "value": 18366.0
+              "value": 18365.0
             },
             "p95_ms": {
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 7.996
+              "value": 13.174
             },
             "process_peak_rss_mib": {
               "direction": "lower",
               "source": "custom",
               "unit": "MiB",
-              "value": 49.688
+              "value": 50.031
             },
             "rows_s": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 535451.0
+              "value": 312837.0
+            }
+          }
+        },
+        "json_streaming_ndjson": {
+          "json_streaming": {
+            "input_buffer_peak_bytes": {
+              "direction": "lower",
+              "source": "custom",
+              "unit": "bytes",
+              "value": 126849.0
+            },
+            "median_allocated_bytes": {
+              "direction": "lower",
+              "source": "custom",
+              "unit": "bytes",
+              "value": 7528623.0
+            },
+            "median_allocations": {
+              "direction": "lower",
+              "source": "custom",
+              "unit": "count",
+              "value": 18361.0
+            },
+            "median_ms": {
+              "direction": "lower",
+              "source": "custom",
+              "unit": "ms",
+              "value": 10.241
+            },
+            "p95_allocated_bytes": {
+              "direction": "lower",
+              "source": "custom",
+              "unit": "bytes",
+              "value": 7529135.0
+            },
+            "p95_allocations": {
+              "direction": "lower",
+              "source": "custom",
+              "unit": "count",
+              "value": 18368.0
+            },
+            "p95_ms": {
+              "direction": "lower",
+              "source": "custom",
+              "unit": "ms",
+              "value": 10.951
+            },
+            "process_peak_rss_mib": {
+              "direction": "lower",
+              "source": "custom",
+              "unit": "MiB",
+              "value": 49.777
+            },
+            "rows_s": {
+              "direction": "higher",
+              "source": "custom",
+              "unit": "ops/s",
+              "value": 368697.0
             }
           }
         },
@@ -276,7 +276,7 @@
               "direction": "lower",
               "source": "custom",
               "unit": "bytes",
-              "value": 769682.0
+              "value": 769674.0
             }
           },
           "group_by": {
@@ -284,19 +284,19 @@
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 5.471
+              "value": 6.335
             },
             "atif_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 134.8
+              "value": 94.1
             },
             "lance_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 737.6
+              "value": 596.2
             }
           },
           "lifecycle": {
@@ -304,19 +304,19 @@
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 1748.717
+              "value": 2176.456
             },
             "get_storyline_full_ms": {
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 5.331
+              "value": 7.468
             },
             "replace_storyline_ms": {
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 26.683
+              "value": 33.183
             }
           },
           "selective": {
@@ -324,19 +324,19 @@
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 2.752
+              "value": 3.024
             },
             "atif_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 211.0
+              "value": 155.0
             },
             "lance_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 580.7
+              "value": 468.7
             }
           },
           "summary": {
@@ -344,13 +344,13 @@
               "direction": "higher",
               "source": "custom",
               "unit": "ratio",
-              "value": 7.7548
+              "value": 7.853
             },
             "group_memory_over_lance_time": {
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 5.4713
+              "value": 6.3347
             },
             "lance_over_json": {
               "direction": "lower",
@@ -362,19 +362,19 @@
               "direction": "higher",
               "source": "custom",
               "unit": "ratio",
-              "value": 0.0005
+              "value": 0.0004
             },
             "selective_disk_speedup": {
               "direction": "higher",
               "source": "custom",
               "unit": "ratio",
-              "value": 5.7756
+              "value": 6.0946
             },
             "selective_memory_over_lance_time": {
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 2.752
+              "value": 3.0243
             }
           }
         }
@@ -383,14 +383,14 @@
     "run": {
       "arch": "x86_64",
       "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
-      "cpu": "AMD EPYC 9V45 96-Core Processor",
-      "git_commit": "a4b2e240d3d919f6591c193091a866f01afd9bb8",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "git_commit": "96fec028259678526f91aed96961a7d693ad49ad",
       "git_dirty": false,
       "hyperfine": "hyperfine 1.20.0",
       "logical_cpus": 4,
       "os": "linux",
       "os_release": "7.0.0-1020-azure",
-      "recorded_at": "2026-12-07T03:03:52.689116+00:00",
+      "recorded_at": "2026-12-08T03:03:44.488435+00:00",
       "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
       "suite": "nightly"
     },
