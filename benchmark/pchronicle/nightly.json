@@ -14,37 +14,37 @@
           "parse_corpus": {
             "latency_mean_ns": {
               "direction": "lower",
-              "lower": 4248406.117768711,
+              "lower": 3120183.356228268,
               "source": "criterion",
               "unit": "ns",
-              "upper": 4440456.80472707,
-              "value": 4314934.65636054
+              "upper": 3156856.780872606,
+              "value": 3137665.9089625576
             },
             "latency_median_ns": {
               "direction": "lower",
-              "lower": 4246646.927777778,
+              "lower": 3115145.8666666667,
               "source": "criterion",
               "unit": "ns",
-              "upper": 4260864.181547619,
-              "value": 4256253.286363636
+              "upper": 3146470.3429118777,
+              "value": 3128870.486111111
             }
           },
           "roundtrip_corpus": {
             "latency_mean_ns": {
               "direction": "lower",
-              "lower": 5768717.773279422,
+              "lower": 4203605.109931041,
               "source": "criterion",
               "unit": "ns",
-              "upper": 5781606.891583463,
-              "value": 5774939.487191438
+              "upper": 4336717.736946668,
+              "value": 4261268.952474894
             },
             "latency_median_ns": {
               "direction": "lower",
-              "lower": 5762345.152272727,
+              "lower": 4180861.25,
               "source": "criterion",
               "unit": "ns",
-              "upper": 5783663.383458647,
-              "value": 5767803.633928571
+              "upper": 4280071.854347826,
+              "value": 4212711.71875
             }
           }
         }
@@ -55,31 +55,31 @@
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.1611365783
+            "value": 0.13914745534
           },
           "wall_mean_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.1590869060142857
+            "value": 0.13555388334000001
           },
           "wall_median_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.1597085043
+            "value": 0.13592385334
           },
           "wall_min_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.1558993973
+            "value": 0.13232927934
           },
           "wall_stddev_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.0018940996356430798
+            "value": 0.0023384327703571766
           }
         },
         "json_streaming_ndjson": {
@@ -87,31 +87,31 @@
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.13945060944
+            "value": 0.12046641670000001
           },
           "wall_mean_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.13820903029714288
+            "value": 0.11465897955714287
           },
           "wall_median_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.13819833244000002
+            "value": 0.11595839370000001
           },
           "wall_min_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.13734313044000002
+            "value": 0.1094463247
           },
           "wall_stddev_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.0007591912052722996
+            "value": 0.0037650598116421505
           }
         },
         "lance_vs_json": {
@@ -119,31 +119,31 @@
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 29.889972345420002
+            "value": 27.61546364458
           },
           "wall_mean_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 29.699614972848572
+            "value": 26.04356572772286
           },
           "wall_median_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 29.70859981142
+            "value": 25.600293035580002
           },
           "wall_min_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 29.54154195742
+            "value": 25.362436874580002
           },
           "wall_stddev_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.10943363140578417
+            "value": 0.8142160273680764
           }
         }
       },
@@ -160,7 +160,7 @@
               "direction": "lower",
               "source": "custom",
               "unit": "bytes",
-              "value": 7528587.0
+              "value": 7528543.0
             },
             "median_allocations": {
               "direction": "lower",
@@ -172,37 +172,37 @@
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 12.07
+              "value": 10.17
             },
             "p95_allocated_bytes": {
               "direction": "lower",
               "source": "custom",
               "unit": "bytes",
-              "value": 7528979.0
+              "value": 7528959.0
             },
             "p95_allocations": {
               "direction": "lower",
               "source": "custom",
               "unit": "count",
-              "value": 18365.0
+              "value": 18366.0
             },
             "p95_ms": {
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 13.174
+              "value": 11.096
             },
             "process_peak_rss_mib": {
               "direction": "lower",
               "source": "custom",
               "unit": "MiB",
-              "value": 50.031
+              "value": 49.848
             },
             "rows_s": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 312837.0
+              "value": 371288.0
             }
           }
         },
@@ -218,7 +218,7 @@
               "direction": "lower",
               "source": "custom",
               "unit": "bytes",
-              "value": 7528623.0
+              "value": 7528591.0
             },
             "median_allocations": {
               "direction": "lower",
@@ -230,13 +230,13 @@
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 10.241
+              "value": 7.89
             },
             "p95_allocated_bytes": {
               "direction": "lower",
               "source": "custom",
               "unit": "bytes",
-              "value": 7529135.0
+              "value": 7529251.0
             },
             "p95_allocations": {
               "direction": "lower",
@@ -248,19 +248,19 @@
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 10.951
+              "value": 8.826
             },
             "process_peak_rss_mib": {
               "direction": "lower",
               "source": "custom",
               "unit": "MiB",
-              "value": 49.777
+              "value": 50.301
             },
             "rows_s": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 368697.0
+              "value": 478589.0
             }
           }
         },
@@ -276,7 +276,7 @@
               "direction": "lower",
               "source": "custom",
               "unit": "bytes",
-              "value": 769674.0
+              "value": 769685.0
             }
           },
           "group_by": {
@@ -284,19 +284,19 @@
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 6.335
+              "value": 6.039
             },
             "atif_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 94.1
+              "value": 102.9
             },
             "lance_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 596.2
+              "value": 621.7
             }
           },
           "lifecycle": {
@@ -304,19 +304,19 @@
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 2176.456
+              "value": 1929.801
             },
             "get_storyline_full_ms": {
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 7.468
+              "value": 6.014
             },
             "replace_storyline_ms": {
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 33.183
+              "value": 33.18
             }
           },
           "selective": {
@@ -324,19 +324,19 @@
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 3.024
+              "value": 3.209
             },
             "atif_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 155.0
+              "value": 153.5
             },
             "lance_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 468.7
+              "value": 492.5
             }
           },
           "summary": {
@@ -344,13 +344,13 @@
               "direction": "higher",
               "source": "custom",
               "unit": "ratio",
-              "value": 7.853
+              "value": 6.792
             },
             "group_memory_over_lance_time": {
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 6.3347
+              "value": 6.0388
             },
             "lance_over_json": {
               "direction": "lower",
@@ -362,19 +362,19 @@
               "direction": "higher",
               "source": "custom",
               "unit": "ratio",
-              "value": 0.0004
+              "value": 0.0005
             },
             "selective_disk_speedup": {
               "direction": "higher",
               "source": "custom",
               "unit": "ratio",
-              "value": 6.0946
+              "value": 5.2624
             },
             "selective_memory_over_lance_time": {
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 3.0243
+              "value": 3.209
             }
           }
         }
@@ -383,14 +383,14 @@
     "run": {
       "arch": "x86_64",
       "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
-      "cpu": "AMD EPYC 9V74 80-Core Processor",
-      "git_commit": "96fec028259678526f91aed96961a7d693ad49ad",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "git_commit": "6414aa040f0039cb920905b4a69352c5d03dadee",
       "git_dirty": false,
       "hyperfine": "hyperfine 1.20.0",
       "logical_cpus": 4,
       "os": "linux",
       "os_release": "7.0.0-1020-azure",
-      "recorded_at": "2026-12-08T03:03:44.488435+00:00",
+      "recorded_at": "2026-12-09T03:04:29.953447+00:00",
       "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
       "suite": "nightly"
     },
