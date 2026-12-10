@@ -14,37 +14,37 @@
           "parse_corpus": {
             "latency_mean_ns": {
               "direction": "lower",
-              "lower": 3120183.356228268,
+              "lower": 4265005.087198033,
               "source": "criterion",
               "unit": "ns",
-              "upper": 3156856.780872606,
-              "value": 3137665.9089625576
+              "upper": 4277194.229872698,
+              "value": 4271022.594905269
             },
             "latency_median_ns": {
               "direction": "lower",
-              "lower": 3115145.8666666667,
+              "lower": 4266712.736111111,
               "source": "criterion",
               "unit": "ns",
-              "upper": 3146470.3429118777,
-              "value": 3128870.486111111
+              "upper": 4277861.263468014,
+              "value": 4271074.758152174
             }
           },
           "roundtrip_corpus": {
             "latency_mean_ns": {
               "direction": "lower",
-              "lower": 4203605.109931041,
+              "lower": 5736109.95446987,
               "source": "criterion",
               "unit": "ns",
-              "upper": 4336717.736946668,
-              "value": 4261268.952474894
+              "upper": 5751328.165767524,
+              "value": 5743103.4485723805
             },
             "latency_median_ns": {
               "direction": "lower",
-              "lower": 4180861.25,
+              "lower": 5732888.454545455,
               "source": "criterion",
               "unit": "ns",
-              "upper": 4280071.854347826,
-              "value": 4212711.71875
+              "upper": 5744515.45,
+              "value": 5737096.0
             }
           }
         }
@@ -55,31 +55,31 @@
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.13914745534
+            "value": 0.17185808126000002
           },
           "wall_mean_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.13555388334000001
+            "value": 0.16927522497428574
           },
           "wall_median_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.13592385334
+            "value": 0.16881159126000003
           },
           "wall_min_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.13232927934
+            "value": 0.16696752026000003
           },
           "wall_stddev_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.0023384327703571766
+            "value": 0.001772036517791763
           }
         },
         "json_streaming_ndjson": {
@@ -87,31 +87,31 @@
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.12046641670000001
+            "value": 0.15132952044
           },
           "wall_mean_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.11465897955714287
+            "value": 0.14909438001142858
           },
           "wall_median_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.11595839370000001
+            "value": 0.14948110543999998
           },
           "wall_min_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.1094463247
+            "value": 0.14662204044
           },
           "wall_stddev_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.0037650598116421505
+            "value": 0.0016494067738785027
           }
         },
         "lance_vs_json": {
@@ -119,31 +119,31 @@
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 27.61546364458
+            "value": 32.04785618218
           },
           "wall_mean_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 26.04356572772286
+            "value": 31.57417663160857
           },
           "wall_median_seconds": {
             "direction": "lower",
             "source": "hyperfine",
             "unit": "s",
-            "value": 25.600293035580002
+            "value": 31.582317082179998
           },
           "wall_min_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 25.362436874580002
+            "value": 30.78717122518
           },
           "wall_stddev_seconds": {
             "direction": "neutral",
             "source": "hyperfine",
             "unit": "s",
-            "value": 0.8142160273680764
+            "value": 0.433986288512654
           }
         }
       },
@@ -166,13 +166,13 @@
               "direction": "lower",
               "source": "custom",
               "unit": "count",
-              "value": 18361.0
+              "value": 18362.0
             },
             "median_ms": {
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 10.17
+              "value": 12.825
             },
             "p95_allocated_bytes": {
               "direction": "lower",
@@ -190,19 +190,19 @@
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 11.096
+              "value": 14.082
             },
             "process_peak_rss_mib": {
               "direction": "lower",
               "source": "custom",
               "unit": "MiB",
-              "value": 49.848
+              "value": 49.535
             },
             "rows_s": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 371288.0
+              "value": 294420.0
             }
           }
         },
@@ -218,25 +218,25 @@
               "direction": "lower",
               "source": "custom",
               "unit": "bytes",
-              "value": 7528591.0
+              "value": 7528603.0
             },
             "median_allocations": {
               "direction": "lower",
               "source": "custom",
               "unit": "count",
-              "value": 18361.0
+              "value": 18362.0
             },
             "median_ms": {
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 7.89
+              "value": 10.774
             },
             "p95_allocated_bytes": {
               "direction": "lower",
               "source": "custom",
               "unit": "bytes",
-              "value": 7529251.0
+              "value": 7529135.0
             },
             "p95_allocations": {
               "direction": "lower",
@@ -248,19 +248,19 @@
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 8.826
+              "value": 11.755
             },
             "process_peak_rss_mib": {
               "direction": "lower",
               "source": "custom",
               "unit": "MiB",
-              "value": 50.301
+              "value": 50.059
             },
             "rows_s": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 478589.0
+              "value": 350473.0
             }
           }
         },
@@ -276,7 +276,7 @@
               "direction": "lower",
               "source": "custom",
               "unit": "bytes",
-              "value": 769685.0
+              "value": 769673.0
             }
           },
           "group_by": {
@@ -284,19 +284,19 @@
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 6.039
+              "value": 6.462
             },
             "atif_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 102.9
+              "value": 89.1
             },
             "lance_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 621.7
+              "value": 575.7
             }
           },
           "lifecycle": {
@@ -304,19 +304,19 @@
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 1929.801
+              "value": 2274.335
             },
             "get_storyline_full_ms": {
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 6.014
+              "value": 8.1
             },
             "replace_storyline_ms": {
               "direction": "lower",
               "source": "custom",
               "unit": "ms",
-              "value": 33.18
+              "value": 139.098
             }
           },
           "selective": {
@@ -324,19 +324,19 @@
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 3.209
+              "value": 2.889
             },
             "atif_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 153.5
+              "value": 154.3
             },
             "lance_qps": {
               "direction": "higher",
               "source": "custom",
               "unit": "ops/s",
-              "value": 492.5
+              "value": 445.7
             }
           },
           "summary": {
@@ -344,13 +344,13 @@
               "direction": "higher",
               "source": "custom",
               "unit": "ratio",
-              "value": 6.792
+              "value": 7.5076
             },
             "group_memory_over_lance_time": {
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 6.0388
+              "value": 6.4624
             },
             "lance_over_json": {
               "direction": "lower",
@@ -368,13 +368,13 @@
               "direction": "higher",
               "source": "custom",
               "unit": "ratio",
-              "value": 5.2624
+              "value": 5.8223
             },
             "selective_memory_over_lance_time": {
               "direction": "neutral",
               "source": "custom",
               "unit": "ratio",
-              "value": 3.209
+              "value": 2.8886
             }
           }
         }
@@ -383,14 +383,14 @@
     "run": {
       "arch": "x86_64",
       "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
-      "cpu": "AMD EPYC 9V45 96-Core Processor",
-      "git_commit": "6414aa040f0039cb920905b4a69352c5d03dadee",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "git_commit": "0edda363435ded358b28f59a9e728eacdb45ccef",
       "git_dirty": false,
       "hyperfine": "hyperfine 1.20.0",
       "logical_cpus": 4,
       "os": "linux",
       "os_release": "7.0.0-1020-azure",
-      "recorded_at": "2026-12-09T03:04:29.953447+00:00",
+      "recorded_at": "2026-12-10T03:04:14.299233+00:00",
       "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
       "suite": "nightly"
     },
