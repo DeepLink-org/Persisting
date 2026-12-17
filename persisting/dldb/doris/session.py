@@ -128,6 +128,10 @@ class DorisSession(SessionBase):
         self.tables[table_name] = tbl
         return tbl
 
+    def _physical_table_exists(self, table_name: str) -> bool:
+        rows, _ = self.client.query_tuples("SHOW TABLES LIKE %s", (table_name,))
+        return any(str(r[0]) == table_name for r in rows)
+
     def create_table(
         self,
         table_name: str,
@@ -136,18 +140,38 @@ class DorisSession(SessionBase):
         partition_column: str = None,
         partition_type: str = "VALUE",
         partitions: int = -1,
+        *,
+        keys_type: Optional[str] = None,
+        unique_keys: Optional[Sequence[str]] = None,
+        distribution_keys: Optional[Sequence[str]] = None,
+        buckets: Optional[int] = None,
+        properties: Optional[Dict[str, str]] = None,
     ):
+        """Create a Doris table.
+
+        ``keys_type`` matches Doris CREATE TABLE models:
+        ``UNIQUE`` (default, MOW), ``DUPLICATE``, or ``AGGREGATE``.
+        Also accepts Doris SQL forms like ``"UNIQUE KEY"``.
+        """
         assert table_name, "Table name cannot be empty"
         assert schema is not None, "Schema cannot be None"
         assert mode in ("create", "overwrite"), "Mode must be one of 'create', 'overwrite'"
 
-        if self.schema_table.exist(table_name):
-            if mode == "create":
+        catalog_exists = self.schema_table.exist(table_name)
+        physical_exists = self._physical_table_exists(table_name)
+
+        if mode == "create":
+            if catalog_exists or physical_exists:
                 raise ValueError(f"Table '{table_name}' already exists")
-            self.stream_loader.clear_pending(table_name)
-            self.client.execute(f"DROP TABLE IF EXISTS {quote_ident(table_name)} FORCE")
-            self.tables.pop(table_name, None)
-            self._snapshot_cache.invalidate_table(table_name)
+        else:
+            # overwrite: only then may we drop an existing physical/catalog table
+            if catalog_exists or physical_exists:
+                self.stream_loader.clear_pending(table_name)
+                self.client.execute(f"DROP TABLE IF EXISTS {quote_ident(table_name)} FORCE")
+                self.tables.pop(table_name, None)
+                self._snapshot_cache.invalidate_table(table_name)
+                if catalog_exists:
+                    self.schema_table.drop(table_name)
 
         plan = compile_create_table_plan(
             table_name=table_name,
@@ -155,8 +179,12 @@ class DorisSession(SessionBase):
             partition_column=partition_column,
             partition_type=partition_type,
             partitions=partitions,
+            unique_keys=unique_keys,
+            distribution_keys=distribution_keys,
+            buckets=buckets,
+            properties=properties,
+            keys_type=keys_type,
         )
-        self.client.execute(f"DROP TABLE IF EXISTS {quote_ident(table_name)} FORCE")
         self.client.execute(plan.ddl_sql)
         rec = self.schema_table.upsert_record(
             table_name=table_name,

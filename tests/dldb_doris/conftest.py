@@ -5,6 +5,7 @@ import os
 import sys
 import uuid
 from pathlib import Path
+from urllib.parse import urlparse, urlunparse
 
 import pytest
 
@@ -26,6 +27,8 @@ else:
     dldb = _dldb
 
 
+# Prefer DLDB_TEST_DORIS_URI. Example for the shared SelectDB VIP:
+# doris://fangtianshun:fangtianshun%402026@10.12.111.133:9030/dldb_test?http_port=8030&group_commit=off_mode
 DEFAULT_DORIS_TEST_BASE_URI = (
     "doris://root:@172.31.41.13:9030?http_port=8030&flight_port=8070"
 )
@@ -46,10 +49,9 @@ def doris_base_uri() -> str:
 @pytest.fixture
 def doris_session(doris_base_uri):
     db_name = f"dldb_ut_{uuid.uuid4().hex[:12]}"
-    base, _, query = doris_base_uri.partition("?")
-    uri = f"{base.rstrip('/')}/{db_name}"
-    if query:
-        uri = f"{uri}?{query}"
+    parsed = urlparse(doris_base_uri)
+    # Replace any existing DB path so callers can pass .../dldb_test?... safely.
+    uri = urlunparse(parsed._replace(path=f"/{db_name}"))
     session = dldb.connect(uri, auto_create_db=True)
     try:
         yield session
