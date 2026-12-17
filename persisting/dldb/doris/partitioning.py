@@ -53,13 +53,35 @@ def compute_hash_buckets_arrow(
     return pa.array(arr, type=pa.int16())
 
 
+def validate_hash_partition_id(
+    partition: int,
+    partitions: int,
+    *,
+    error_cls: type[Exception] = AssertionError,
+) -> int:
+    """Require explicit HASH partition ids to be in ``[0, partitions)``."""
+    if partitions <= 0:
+        raise ValueError(f"partitions must be > 0, got {partitions}")
+    expected = int(partition)
+    n = int(partitions)
+    if expected < 0 or expected >= n:
+        msg = f"HASH partition {expected} out of range [0, {n})"
+        if error_cls is ValueError:
+            raise ValueError(msg)
+        raise error_cls(msg)
+    return expected
+
+
 def validate_explicit_partition(
     computed_buckets: Sequence[int] | pd.Series | pa.Array,
     *,
     expected_partition: int,
+    partitions: int | None = None,
     error_cls: type[Exception] = AssertionError,
 ) -> None:
     expected = int(expected_partition)
+    if partitions is not None:
+        validate_hash_partition_id(expected, partitions, error_cls=error_cls)
     if isinstance(computed_buckets, pa.Array):
         vals = set(computed_buckets.to_pylist())
     elif isinstance(computed_buckets, pd.Series):

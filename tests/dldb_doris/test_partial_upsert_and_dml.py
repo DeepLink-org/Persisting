@@ -80,11 +80,13 @@ def test_e2e_upsert_full_and_partial_insert_missing_true(doris_session):
     )
     doris_session.upsert("wt_landing", ["job_id", "id"], full_up, insert_missing=True)
 
-    # Partial-column upsert with insert_missing=True updates only provided columns on r1
+    # Partial-column upsert with insert_missing=True updates only provided columns on r1.
+    # HASH tables require partition routing even for sparse insert_missing=True upserts.
     partial_up = pd.DataFrame(
         {
             "job_id": ["job-1"],
             "id": ["r1"],
+            "sub_job_id": [sub_a],
             "source_updated_at": [300],
             "reward": [0.99],
         }

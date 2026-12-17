@@ -5,8 +5,9 @@ import json
 import math
 import threading
 import time
-from typing import Any, Dict, List, Optional, Sequence, Union
 import uuid
+from typing import Any, Dict, List, Optional, Sequence, Union
+from urllib.parse import urlparse, urlunparse
 
 import numpy as np
 import pandas as pd
@@ -261,6 +262,26 @@ class DorisStreamLoader:
                 self._sessions.append(sess)
         return sess
 
+    def _public_stream_load_url(self, location: str) -> str:
+        """Rewrite FE 307 Location to the client-facing host.
+
+        SelectDB/Doris FE may redirect Stream Load to private BE IPs. Clients that
+        only reach the public VIP must retarget the hop while keeping the BE HTTP
+        port and path. Auth stays in ``auth=``.
+        """
+        parsed = urlparse(location)
+        port = parsed.port or 8040
+        return urlunparse(
+            (
+                parsed.scheme or "http",
+                f"{self.config.host}:{port}",
+                parsed.path,
+                parsed.params,
+                parsed.query,
+                parsed.fragment,
+            )
+        )
+
     def close(self) -> None:
         try:
             self.flush_pending(timeout_s=10.0, ignore_errors=True)
@@ -379,7 +400,7 @@ class DorisStreamLoader:
             timeout=timeout,
         )
         if resp.status_code in (301, 302, 303, 307, 308) and "Location" in resp.headers:
-            be_url = resp.headers["Location"]
+            be_url = self._public_stream_load_url(resp.headers["Location"])
             # Do NOT send Expect: 100-continue on Hop 2 with urllib3/requests keep-alive sockets
             resp = http.put(
                 be_url,
