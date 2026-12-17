@@ -69,8 +69,8 @@ def test_stream_load_redirect_preserves_basic_auth_and_omits_label_in_group_comm
     assert calls[0]["auth"] == ("root", "secret")
     assert "label" not in {k.lower() for k in calls[0]["headers"]}
     assert calls[0]["headers"]["group_commit"] == "sync_mode"
-    # Second call goes to BE 8040 and MUST retain Basic Auth credentials!
-    assert calls[1]["url"] == "http://172.31.41.14:8040/api/dldb_test/wt_landing/_stream_load"
+    # Second call is rewritten to the client-facing VIP host:port and MUST retain Basic Auth.
+    assert calls[1]["url"] == "http://172.31.41.13:8040/api/dldb_test/wt_landing/_stream_load"
     assert calls[1]["auth"] == ("root", "secret")
 
 

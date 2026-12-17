@@ -178,6 +178,18 @@ class DorisStreamLoader:
         with self._pending_lock:
             return bool(self._pending_labels.get(table_name))
 
+    def _discard_pending_label(self, table_name: str, label: str) -> None:
+        with self._pending_lock:
+            cur = self._pending_labels.get(table_name)
+            if cur is not None:
+                cur.discard(label)
+                if not cur:
+                    self._pending_labels.pop(table_name, None)
+
+    def _track_pending_label(self, table_name: str, label: str) -> None:
+        with self._pending_lock:
+            self._pending_labels.setdefault(table_name, set()).add(label)
+
     def flush_pending(
         self,
         table_name: Optional[str] = None,
@@ -185,6 +197,12 @@ class DorisStreamLoader:
         timeout_s: float = 30.0,
         ignore_errors: bool = False,
     ) -> None:
+        """Wait until tracked labels are VISIBLE.
+
+        UNKNOWN / empty / not-found states are unconfirmed and must keep waiting.
+        ABORTED fails immediately. Timeout means visibility is still unconfirmed —
+        not proof that the load never landed — so callers may retry via UNIQUE KEY.
+        """
         with self._pending_lock:
             if not self._pending_labels:
                 return
@@ -204,6 +222,7 @@ class DorisStreamLoader:
 
         for tbl, labels in targets.items():
             for lbl in labels:
+                last_state = ""
                 while True:
                     try:
                         resp = http.get(
@@ -214,38 +233,35 @@ class DorisStreamLoader:
                         )
                         data = resp.json() if resp.status_code == 200 else {}
                         state = str(data.get("data") or "").upper()
+                        last_state = state
                     except Exception:
                         if ignore_errors:
                             break
                         raise
 
-                    if state in {"VISIBLE", "UNKNOWN"} or (
-                        ignore_errors and resp.status_code != 200
-                    ):
-                        with self._pending_lock:
-                            cur = self._pending_labels.get(tbl)
-                            if cur is not None:
-                                cur.discard(lbl)
-                                if not cur:
-                                    self._pending_labels.pop(tbl, None)
+                    if ignore_errors and resp.status_code != 200:
+                        # Soft path: leave the label tracked; do not treat as success.
+                        break
+
+                    if state == "VISIBLE":
+                        self._discard_pending_label(tbl, lbl)
                         break
 
                     if state == "ABORTED":
-                        with self._pending_lock:
-                            cur = self._pending_labels.get(tbl)
-                            if cur is not None:
-                                cur.discard(lbl)
+                        self._discard_pending_label(tbl, lbl)
                         if ignore_errors:
                             break
                         raise RuntimeError(
-                            f"Doris async group_commit aborted on {tbl} (label={lbl}): {data}"
+                            f"Doris Stream Load aborted on {tbl} (label={lbl}): {data}"
                         )
 
+                    # UNKNOWN / PREPARE / COMMITTED / empty / label-not-found: keep waiting.
                     if time.monotonic() >= deadline:
                         if ignore_errors:
                             break
                         raise TimeoutError(
-                            f"Timed out waiting for Doris async group_commit visibility on {tbl} (label={lbl}, last_state={state})"
+                            f"Timed out waiting for Doris Stream Load visibility on {tbl} "
+                            f"(label={lbl}, last_state={last_state or 'UNKNOWN'})"
                         )
                     time.sleep(0.015)
 
@@ -283,11 +299,12 @@ class DorisStreamLoader:
         )
 
     def close(self) -> None:
+        """Flush pending labels with real errors; never silently drop unconfirmed loads."""
+        flush_error: Optional[BaseException] = None
         try:
-            self.flush_pending(timeout_s=10.0, ignore_errors=True)
-        except Exception:
-            pass
-        self.clear_pending()
+            self.flush_pending(timeout_s=10.0, ignore_errors=False)
+        except BaseException as exc:
+            flush_error = exc
         with self._sessions_lock:
             sessions = list(self._sessions)
             self._sessions.clear()
@@ -296,6 +313,10 @@ class DorisStreamLoader:
                 sess.close()
             except Exception:
                 pass
+        if flush_error is not None:
+            raise flush_error
+        # Successful flush leaves no pending labels; clear defensively.
+        self.clear_pending()
 
     def load_arrow_bytes(
         self,
@@ -434,12 +455,34 @@ class DorisStreamLoader:
         filtered = int(result.get("NumberFilteredRows", 0) or 0)
         if status not in {"Success", "Publish Timeout"} or filtered > 0:
             raise RuntimeError(f"Doris Stream Load failed on {table_name}: {result}")
-        if (
+
+        label = str(result.get("Label") or headers.get("label") or "").strip()
+        needs_visibility_wait = False
+        if status == "Publish Timeout":
+            if not label:
+                raise RuntimeError(
+                    f"Doris Stream Load Publish Timeout without Label on {table_name}; "
+                    f"cannot confirm visibility: {result}"
+                )
+            needs_visibility_wait = True
+        elif (
             effective_gc
             and gc_mode.lower() == "async_mode"
             and result.get("GroupCommit")
-            and result.get("Label")
         ):
-            with self._pending_lock:
-                self._pending_labels.setdefault(table_name, set()).add(str(result["Label"]))
+            # Async group commit "Success" only means accepted, not yet VISIBLE.
+            if not label:
+                raise RuntimeError(
+                    f"Doris async group_commit response missing Label on {table_name}; "
+                    f"cannot confirm visibility: {result}"
+                )
+            needs_visibility_wait = True
+
+        if needs_visibility_wait:
+            self._track_pending_label(table_name, label)
+            # add/upsert must not return until this write is VISIBLE.
+            self.flush_pending(
+                table_name,
+                timeout_s=max(1.0, float(self.config.read_timeout_s)),
+            )
         return result
