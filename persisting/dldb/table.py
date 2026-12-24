@@ -1,5 +1,7 @@
+import heapq
 import inspect
 import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any, Dict, List, Optional, Union
@@ -15,10 +17,11 @@ from loguru import logger
 
 DEFAULT_COMPACT_BATCH_SIZE = 64
 OPTIMIZE_CLEANUP_OLDER_THAN = timedelta(days=7)
+DEFAULT_FTS_MAX_CONCURRENCY = 4
 
 _FTS_SIMPLE_ONLY_MSG = (
-    "FTS is only supported on non-partitioned (Simple) tables; "
-    "VALUE/HASH partition FTS is not implemented yet"
+    "FTS is only supported on Simple and HASH tables; "
+    "VALUE partition FTS is not implemented yet"
 )
 
 
@@ -29,6 +32,123 @@ def _reject_fts_partition(partition) -> None:
             "currently only non-partitioned (Simple) tables are supported "
             f"(got partition={partition!r})"
         )
+
+
+def _is_fts_index(index: IndexConfig) -> bool:
+    index_type = str(getattr(index, "index_type", "") or "").upper()
+    return index_type == "FTS" or "FTS" in index_type
+
+
+def _lance_table_has_fts_index(table) -> bool:
+    return any(_is_fts_index(index) for index in table.list_indices())
+
+
+def _fts_search_lance_table(
+    table,
+    query: str,
+    *,
+    where: str = None,
+    limit: int = None,
+    columns: List[str] = None,
+    checkout_latest: bool = False,
+    **lance_kwargs,
+) -> pd.DataFrame:
+    if checkout_latest:
+        table.checkout_latest()
+    search_kwargs = dict(lance_kwargs)
+    search_kwargs.pop("max_concurrency", None)
+    search_kwargs["query_type"] = "fts"
+
+    def _run(select_columns):
+        query_stat = table.search(query, **search_kwargs)
+        if where is not None:
+            query_stat = query_stat.where(where)
+        if select_columns is not None:
+            query_stat = query_stat.select(select_columns)
+        if limit is not None:
+            query_stat = query_stat.limit(limit)
+        return query_stat.to_pandas()
+
+    if columns is None:
+        return _run(None)
+
+    # Lance currently auto-projects `_score` for FTS selects, but rejects
+    # `_score` as an explicit select field. If a future release stops
+    # auto-projecting, fall back to an unprojected search and trim locally.
+    select_columns = [column for column in columns if column != "_score"]
+    frame = _run(select_columns)
+    if "_score" not in frame.columns:
+        frame = _run(None)
+    keep = [column for column in columns if column in frame.columns]
+    if "_score" in frame.columns and "_score" not in keep:
+        keep.append("_score")
+    return frame.loc[:, keep]
+
+
+class _ScoreHeapItem:
+    """Min-heap item: heap[0] is the worst kept row."""
+
+    def __init__(self, score: float, tie: str, record: dict):
+        self.score = score
+        self.tie = tie
+        self.record = record
+
+    def __lt__(self, other: "_ScoreHeapItem") -> bool:
+        if self.score != other.score:
+            return self.score < other.score
+        return self.tie > other.tie
+
+
+class _BoundedScoreQueue:
+    """Keep at most `limit` highest-_score rows while merging bucket hits."""
+
+    def __init__(self, limit: int):
+        if limit <= 0:
+            raise ValueError("limit must be a positive integer")
+        self.limit = limit
+        self._heap = []
+
+    @staticmethod
+    def _tie_key(record: dict) -> str:
+        if "id" in record and record["id"] is not None:
+            return str(record["id"])
+        return ""
+
+    def offer_frame(self, frame: pd.DataFrame) -> None:
+        if frame is None or frame.empty:
+            return
+        if "_score" not in frame.columns:
+            raise RuntimeError("HASH FTS merge requires _score on every bucket result")
+        for record in frame.to_dict("records"):
+            self.offer(record)
+
+    def offer(self, record: dict) -> None:
+        score = record.get("_score")
+        if score is None or pd.isna(score):
+            raise RuntimeError("HASH FTS merge requires a numeric _score")
+        item = _ScoreHeapItem(float(score), self._tie_key(record), record)
+        if len(self._heap) < self.limit:
+            heapq.heappush(self._heap, item)
+            return
+        if item.score > self._heap[0].score or (
+            item.score == self._heap[0].score and item.tie < self._heap[0].tie
+        ):
+            heapq.heapreplace(self._heap, item)
+
+    def to_pandas(self, columns: Optional[List[str]] = None) -> pd.DataFrame:
+        ranked = sorted(self._heap, key=lambda item: (-item.score, item.tie))
+        rows = [item.record for item in ranked]
+        if not rows:
+            return pd.DataFrame(columns=columns or [])
+        frame = pd.DataFrame(rows)
+        if columns is not None:
+            keep = [column for column in columns if column in frame.columns]
+            if "_score" in frame.columns and "_score" not in keep:
+                frame = frame.drop(columns=["_score"])
+            frame = frame.loc[:, [column for column in keep if column in frame.columns]]
+        elif "_score" in frame.columns:
+            frame = frame.drop(columns=["_score"])
+        return frame.reset_index(drop=True)
 
 
 @dataclass(frozen=True)
@@ -824,6 +944,7 @@ class BaseTable:
         columns: List[str] = None,
         partition=None,
         checkout_latest: bool = False,
+        max_concurrency: int = DEFAULT_FTS_MAX_CONCURRENCY,
         **lance_kwargs,
     ) -> pd.DataFrame:
         raise NotImplementedError(_FTS_SIMPLE_ONLY_MSG)
@@ -1032,8 +1153,10 @@ class SimpleTable(BaseTable):
         columns: List[str] = None,
         partition=None,
         checkout_latest: bool = False,
+        max_concurrency: int = DEFAULT_FTS_MAX_CONCURRENCY,
         **lance_kwargs,
     ) -> pd.DataFrame:
+        del max_concurrency
         _reject_fts_partition(partition)
         if self.table is None:
             self.open_table()
@@ -1674,7 +1797,7 @@ class HashPartitionTable(BaseTable):
             f"{table_name}_type_HASH_column_{partition_column}_partitions_{partitions}_partition_"
         )
         self.tables = {}
-        self._lock = threading.Lock()  # Add thread lock for concurrent access
+        self._lock = threading.RLock()  # Reentrant: add() opens tables under the same lock
         if partition is not None and mode == "OPEN":
             self.open_table([partition], create_when_missing=False)
 
@@ -1695,36 +1818,37 @@ class HashPartitionTable(BaseTable):
             assert 0 <= partition < self.partitions, (
                 f"partition must be in range [0, {self.partitions})"
             )
-        missing = [partition for partition in partitions if partition not in self.tables]
-        if not missing:
-            return
+        with self._lock:
+            missing = [partition for partition in partitions if partition not in self.tables]
+            if not missing:
+                return
 
-        if table_names is None:
-            table_names = set(self.db_conn.list_tables().tables)
-        else:
-            table_names = set(table_names)
-        for partition in missing:
-            table_name = self.get_table_name(partition)
-            if table_name in table_names:
-                table = self.db_conn.open_table(table_name)
-            elif create_when_missing:
-                try:
-                    table = self.db_conn.create_table(
-                        table_name,
-                        schema=self.schema,
-                        mode="create",
-                    )
-                except ValueError as e:
-                    # Table might have been created by another thread
-                    if "already exists" in str(e):
-                        table = self.db_conn.open_table(table_name)
-                    else:
-                        raise
+            if table_names is None:
+                table_names = set(self.db_conn.list_tables().tables)
             else:
-                raise ValueError(
-                    f"Table {self.raw_table_name} partition {partition} does not exist"
-                )
-            self.tables[partition] = table
+                table_names = set(table_names)
+            for partition in missing:
+                table_name = self.get_table_name(partition)
+                if table_name in table_names:
+                    table = self.db_conn.open_table(table_name)
+                elif create_when_missing:
+                    try:
+                        table = self.db_conn.create_table(
+                            table_name,
+                            schema=self.schema,
+                            mode="create",
+                        )
+                    except ValueError as e:
+                        # Table might have been created by another thread
+                        if "already exists" in str(e):
+                            table = self.db_conn.open_table(table_name)
+                        else:
+                            raise
+                else:
+                    raise ValueError(
+                        f"Table {self.raw_table_name} partition {partition} does not exist"
+                    )
+                self.tables[partition] = table
 
     def _partition_catalog(self) -> tuple[List[int], set[str]]:
         table_names = set(self.db_conn.list_tables().tables)
@@ -1816,6 +1940,114 @@ class HashPartitionTable(BaseTable):
                 )
 
             _run_debug_step("create_index", _create)
+
+    def create_fts_index(self, column: str, *, partition=None, wait: bool = True, **kwargs):
+        if partition is not None:
+            assert isinstance(partition, int), "partition must be an integer"
+            assert 0 <= partition < self.partitions, (
+                f"partition must be in range [0, {self.partitions})"
+            )
+            partitions = [partition]
+        else:
+            partitions = self.list_partitions()
+
+        if not partitions:
+            return
+
+        self.open_table(partitions, create_when_missing=False)
+        index_name = kwargs.get("name") or f"{column}_idx"
+        for current in partitions:
+            table = self.tables[current]
+            if table.count_rows() == 0:
+                continue
+            table.create_fts_index(column, **kwargs)
+            if wait:
+                table.wait_for_index([index_name])
+
+    def fts_search(
+        self,
+        query: str,
+        *,
+        where: str = None,
+        limit: int = None,
+        columns: List[str] = None,
+        partition=None,
+        checkout_latest: bool = False,
+        max_concurrency: int = DEFAULT_FTS_MAX_CONCURRENCY,
+        **lance_kwargs,
+    ) -> pd.DataFrame:
+        if not query or not str(query).strip():
+            raise ValueError("fts_search query cannot be empty")
+        if columns is None:
+            raise ValueError("HASH fts_search requires explicit columns")
+        if limit is None or int(limit) <= 0:
+            raise ValueError("HASH fts_search requires a positive limit")
+        if max_concurrency is None or int(max_concurrency) <= 0:
+            raise ValueError("max_concurrency must be a positive integer")
+
+        limit = int(limit)
+        max_concurrency = int(max_concurrency)
+        catalog_names = None
+
+        if partition is not None:
+            assert isinstance(partition, int), "partition must be an integer"
+            assert 0 <= partition < self.partitions, (
+                f"partition must be in range [0, {self.partitions})"
+            )
+            materialized, catalog_names = self._partition_catalog()
+            if partition not in materialized:
+                return pd.DataFrame(columns=list(columns))
+            partitions = [partition]
+        else:
+            partitions, catalog_names = self._partition_catalog()
+
+        if not partitions:
+            logger.info("HASH fts_search found no materialized buckets")
+            return pd.DataFrame(columns=list(columns))
+
+        self.open_table(partitions, create_when_missing=False, table_names=catalog_names)
+
+        searchable = []
+        for current in partitions:
+            table = self.tables[current]
+            if checkout_latest:
+                table.checkout_latest()
+            has_fts = _lance_table_has_fts_index(table)
+            if partition is not None and not has_fts:
+                raise ValueError(
+                    f"HASH partition {current} is materialized but has no FTS index"
+                )
+            if has_fts:
+                searchable.append(current)
+
+        if not searchable:
+            logger.info("HASH fts_search found no materialized buckets with an FTS index")
+            return pd.DataFrame(columns=list(columns))
+
+        workers = max(1, min(max_concurrency, len(searchable)))
+
+        def _search_bucket(bucket: int) -> pd.DataFrame:
+            return _fts_search_lance_table(
+                self.tables[bucket],
+                query,
+                where=where,
+                limit=limit,
+                columns=columns,
+                checkout_latest=False,
+                **lance_kwargs,
+            )
+
+        queue = _BoundedScoreQueue(limit)
+        if workers == 1:
+            for bucket in searchable:
+                queue.offer_frame(_search_bucket(bucket))
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = [pool.submit(_search_bucket, bucket) for bucket in searchable]
+                for future in as_completed(futures):
+                    queue.offer_frame(future.result())
+
+        return queue.to_pandas(columns=list(columns))
 
     def list_indices(self, partition) -> list[IndexConfig]:
         assert partition is not None, (

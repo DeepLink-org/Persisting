@@ -488,9 +488,11 @@ class DorisSession(SessionBase):
         columns: List[str] = None,
         partition=None,
         checkout_latest: bool = False,
+        max_concurrency: int = 4,
         **lance_kwargs,
     ) -> pd.DataFrame:
         _ = lance_kwargs
+        _ = max_concurrency
         rec = self._require_record(table_name)
         self.stream_loader.flush_pending(table_name)
         return execute_fts_search(

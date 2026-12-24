@@ -200,6 +200,7 @@ class SessionBase:
         columns: List[str] = None,
         partition=None,
         checkout_latest: bool = False,
+        max_concurrency: int = 4,
         **lance_kwargs,
     ) -> pd.DataFrame:
         raise NotImplementedError
@@ -648,6 +649,7 @@ class LanceSession(SessionBase):
         columns: List[str] = None,
         partition=None,
         checkout_latest: bool = False,
+        max_concurrency: int = 4,
         **lance_kwargs,
     ) -> pd.DataFrame:
         table = self._get_table(table_name, None)
@@ -658,6 +660,7 @@ class LanceSession(SessionBase):
             columns=columns,
             partition=partition,
             checkout_latest=checkout_latest,
+            max_concurrency=max_concurrency,
             **lance_kwargs,
         )
 
