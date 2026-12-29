@@ -1,0 +1,60 @@
+api_version: trajectory-audit/v1
+
+auditor:
+  model:
+    provider: audit-provider
+    name: audit-model
+    base_url: https://model.example/v1
+    api_key_env: AUDITOR_API_KEY
+  generation:
+    thinking: high
+    max_tokens: 4096
+  runtime:
+    context_window: 131072
+    deferred_tools_mode: auto
+
+replay:
+  # Change this to science_pi for ScienceAgentBench input.
+  backend: swe_gym_mini_swe
+  model:
+    provider: replay-provider
+    name: replay-model
+    base_url: https://model.example/v1
+    api_key_env: REPLAY_API_KEY
+  environment:
+    type: rjob_opensandbox
+    # Optional. Defaults to this distribution's third_party/AgentCompass.
+    # Set an absolute path here or TRAJECTORY_AUDIT_AGENTCOMPASS_ROOT when the
+    # replay stack is installed separately.
+    opensandbox:
+      domain_env: OPEN_SANDBOX_DOMAIN
+      api_key_env: OPEN_SANDBOX_API_KEY
+    resources:
+      cpu: "2"
+      memory: 8Gi
+  limits:
+    max_attempts: 3
+    max_steps_per_attempt: 100
+    total_timeout_seconds: 14400
+    max_cost: 3.0
+
+storage:
+  output_jsonl: processed.jsonl
+  metadata_dir: audit-run
+  sqlite_path: audit-run/audit_state.sqlite
+
+budget:
+  max_auditor_turns: 12
+  max_auditor_tokens: 30000
+  max_replay_jobs: 12
+  max_environment_seconds: 57600
+  max_verifier_calls: 12
+  max_wall_seconds: 43200
+
+runtime:
+  # How many Pi auditors may run at once. Keep 1 to match the serial driver.
+  audit_concurrency: 1
+  # Live sandbox rjobs across all cases. Matched control/treatment take two slots together.
+  replay_concurrency: 2
+  # Process-wide cap on OpenSandbox creates per second.
+  replay_open_qps: 2.0

@@ -1,0 +1,54 @@
+# ScienceAgentBench / Pi profile. Replace every absolute path before preflight.
+api_version: trajectory-audit/v1
+
+auditor:
+  model:
+    provider: audit-provider
+    name: audit-model
+    base_url: https://model.example/v1
+    api_key_env: AUDITOR_API_KEY
+  generation:
+    thinking: high
+    max_tokens: 4096
+  runtime:
+    pi_bin: /absolute/path/to/pi
+    context_window: 131072
+    deferred_tools_mode: auto
+
+replay:
+  backend: science_pi
+  model:
+    provider: replay-provider
+    name: replay-model
+    base_url: https://model.example/v1
+    api_key_env: REPLAY_API_KEY
+  environment:
+    type: docker
+  science:
+    runner: /absolute/path/to/run_sciencebench_replay.py
+    repo: /absolute/path/to/ScienceAgentBench
+    benchmark_path: /absolute/path/to/ScienceAgentBench/benchmark
+    eval_env: /absolute/path/to/sci-agent-eval
+  limits:
+    max_attempts: 3
+    max_steps_per_attempt: 100
+    total_timeout_seconds: 14400
+    max_cost: 3.0
+
+storage:
+  output_jsonl: processed.jsonl
+  metadata_dir: audit-run
+  sqlite_path: audit-run/audit_state.sqlite
+
+budget:
+  max_auditor_turns: 12
+  max_auditor_tokens: 30000
+  max_replay_jobs: 12
+  max_environment_seconds: 57600
+  max_verifier_calls: 12
+  max_wall_seconds: 43200
+
+runtime:
+  audit_concurrency: 1
+  replay_concurrency: 2
+  replay_open_qps: 2.0

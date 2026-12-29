@@ -1,0 +1,23 @@
+{
+  "schema_version": "audit-db-source/v1",
+  "url_env": "CYBERGYM_READONLY_DATABASE_URL",
+  "query": "SELECT <RECORD_ID_EXPR> AS audit_record_id, <TRAJECTORY_JSON_EXPR> AS audit_trajectory_json, <TASK_ID_EXPR> AS audit_task_id, <INSTANCE_ID_EXPR> AS audit_instance_id, <IS_CORRECT_EXPR> AS audit_is_correct, <SCORE_EXPR> AS audit_score, <STATUS_EXPR> AS audit_status, <NATIVE_FORMAT_EXPR> AS audit_native_format, <TRAJECTORY_ASSETS_EXPR> AS audit_trajectory_assets FROM <CYBER_TRAJECTORY_TABLE> WHERE <BOUNDED_SPLIT_FILTER> ORDER BY <STABLE_ORDER_EXPR>",
+  "query_params": {},
+  "columns": {
+    "record_id": "audit_record_id",
+    "trajectory": "audit_trajectory_json",
+    "task_id": "audit_task_id",
+    "instance_id": "audit_instance_id",
+    "is_correct": "audit_is_correct",
+    "score": "audit_score",
+    "status": "audit_status",
+    "native_format": "audit_native_format",
+    "trajectory_assets": "audit_trajectory_assets"
+  },
+  "default_benchmark": "CyberGym",
+  "default_model": "k3",
+  "default_native_format": null,
+  "fetch_size": 100,
+  "max_rows": 10,
+  "query_timeout_seconds": 60
+}

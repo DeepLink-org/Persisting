@@ -1,0 +1,47 @@
+{
+  "schema_version": "trajectory-audit-replay-stack-lock/v1",
+  "snapshot_date": "2026-09-07",
+  "components": {
+    "agentcompass": {
+      "package_version": "0.1.0",
+      "origin": "https://github.com/open-compass/AgentCompass.git",
+      "upstream_commit": "d2c3e148902e948db3270fa34b2198fb1b10beb7",
+      "integration_commit": "7fae3da0704585af0f43f3dba0860e00a7787d6e",
+      "downstream_changes": [
+        "mini-swe continuation message transport",
+        "workspace patch normalization",
+        "relocatable SWE-Gym replay launchers"
+      ]
+    },
+    "sandbox_replay": {
+      "package_version": "0.2.0",
+      "baseline_archive": "SandboxReplay-525a8822d0e6.tar.gz",
+      "baseline_archive_sha256": "3cdff0fedb03863b1ca4a54b129bf6e537a9bcf940cb64fed47763cb63ed7841",
+      "downstream_changes": [
+        "mini-swe zero-step replay boundary",
+        "auditable continuation_messages intervention transport",
+        "fresh continuation step budgeting"
+      ]
+    },
+    "sweeval": {
+      "package_version": "0.1.0",
+      "baseline_archive": "SweEval-1a2f0a3a304c.tar.gz",
+      "baseline_archive_sha256": "d45f3163426c617398db685b5bd7595aea80395e4b93c418914c9a4db428d976",
+      "integration_commit": "7fae3da0704585af0f43f3dba0860e00a7787d6e"
+    },
+    "rjob_opensandbox": {
+      "package_version": "0.1.0a1",
+      "baseline_archive": "RjobOpensandbox-cbbf902039ad.tar.gz",
+      "baseline_archive_sha256": "0095dadb85660c5a967bdabe84c2fa98a58fc77a1f545c839c0235978aea82e2",
+      "upstream_contract_commit": "8720eeccfefc42ccca0a0d565f0942906cefee77",
+      "integration_commit": "7fae3da0704585af0f43f3dba0860e00a7787d6e"
+    }
+  },
+  "omitted": [
+    "credentials and private deployment profiles",
+    "virtual environments and caches",
+    "service state and endpoints",
+    "generated replay and agent runtimes",
+    "evaluation results and trajectories"
+  ]
+}

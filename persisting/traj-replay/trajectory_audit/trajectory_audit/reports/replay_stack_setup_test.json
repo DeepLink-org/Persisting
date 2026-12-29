@@ -1,0 +1,137 @@
+{
+  "counts": {
+    "failed": 0,
+    "passed": 14,
+    "total": 14
+  },
+  "finished_at": "2026-09-07T10:02:56.917383+00:00",
+  "results": [
+    {
+      "elapsed_seconds": 1.162,
+      "name": "science_mvp_builder",
+      "output_tail": "{\"category_counts\": {\"evaluated_non_recovered\": 3, \"original_pass\": 2, \"replay_infra_anomaly\": 2, \"strict_recoverable\": 3}, \"instance_ids\": [\"5\", \"10\", \"19\", \"13\", \"34\", \"56\", \"52\", \"78\", \"3\", \"6\"], \"manifest\": \"/mnt/shared-storage-gpfs2/evobox-share-gpfs2/liubangwei/codes/Agents_Failure_Attribution/my_paper1_online_error_blocking/trajectory_audit/manifests/science_pi_mvp.json\", \"output\": \"/tmp/trajectory-audit-suite-prswb15t/science_mvp.jsonl\", \"output_sha256\": \"2e9f5e2104939e72205296c75ab562243e1983ce074dc495c860ffda518e5b8e\", \"record_count\": 10}\n",
+      "returncode": 0,
+      "stage": "stage1",
+      "status": "passed",
+      "timeout_seconds": 120
+    },
+    {
+      "elapsed_seconds": 0.133,
+      "name": "config",
+      "output_tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.006s\n\nOK\n",
+      "returncode": 0,
+      "stage": "shared",
+      "status": "passed",
+      "timeout_seconds": 60
+    },
+    {
+      "elapsed_seconds": 0.32,
+      "name": "replay_stack_distribution",
+      "output_tail": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.117s\n\nOK\n",
+      "returncode": 0,
+      "stage": "shared",
+      "status": "passed",
+      "timeout_seconds": 60
+    },
+    {
+      "elapsed_seconds": 0.481,
+      "name": "rjob_config_generator",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.353s\n\nOK\n",
+      "returncode": 0,
+      "stage": "stage2",
+      "status": "passed",
+      "timeout_seconds": 60
+    },
+    {
+      "elapsed_seconds": 0.24,
+      "name": "sdk",
+      "output_tail": "trajectory audit SDK fixture: PASS\n",
+      "returncode": 0,
+      "stage": "shared",
+      "status": "passed",
+      "timeout_seconds": 90
+    },
+    {
+      "elapsed_seconds": 0.133,
+      "name": "normalizers",
+      "output_tail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.009s\n\nOK\n",
+      "returncode": 0,
+      "stage": "shared",
+      "status": "passed",
+      "timeout_seconds": 60
+    },
+    {
+      "elapsed_seconds": 0.186,
+      "name": "store_service",
+      "output_tail": "trajectory audit store fixture: PASS\n",
+      "returncode": 0,
+      "stage": "shared",
+      "status": "passed",
+      "timeout_seconds": 60
+    },
+    {
+      "elapsed_seconds": 0.153,
+      "name": "exporter",
+      "output_tail": "trajectory audit exporter fixture: PASS\n",
+      "returncode": 0,
+      "stage": "shared",
+      "status": "passed",
+      "timeout_seconds": 60
+    },
+    {
+      "elapsed_seconds": 0.543,
+      "name": "pi_rpc",
+      "output_tail": "trajectory audit Pi RPC fixture: PASS\n",
+      "returncode": 0,
+      "stage": "stage1",
+      "status": "passed",
+      "timeout_seconds": 60
+    },
+    {
+      "elapsed_seconds": 0.179,
+      "name": "supervisor_state",
+      "output_tail": "trajectory audit Supervisor state fixture: PASS\n",
+      "returncode": 0,
+      "stage": "stage1",
+      "status": "passed",
+      "timeout_seconds": 60
+    },
+    {
+      "elapsed_seconds": 0.573,
+      "name": "mini_swe",
+      "output_tail": "mini-swe SandboxReplay adapter fixture: PASS\n",
+      "returncode": 0,
+      "stage": "stage2",
+      "status": "passed",
+      "timeout_seconds": 60
+    },
+    {
+      "elapsed_seconds": 0.522,
+      "name": "openhands_db",
+      "output_tail": "test_config_descriptor_hashes_params_instead_of_persisting_them (__main__.OpenHandsDatabaseFixtureTest.test_config_descriptor_hashes_params_instead_of_persisting_them) ... ok\ntest_missing_mapping_and_duplicate_ids_fail_atomically (__main__.OpenHandsDatabaseFixtureTest.test_missing_mapping_and_duplicate_ids_fail_atomically) ... ok\ntest_preflight_and_unresolved_example_are_explicit (__main__.OpenHandsDatabaseFixtureTest.test_preflight_and_unresolved_example_are_explicit) ... ok\ntest_query_is_rejected_before_mutation (__main__.OpenHandsDatabaseFixtureTest.test_query_is_rejected_before_mutation) ... ok\ntest_streaming_read_only_export_has_no_database_url (__main__.OpenHandsDatabaseFixtureTest.test_streaming_read_only_export_has_no_database_url) ... ok\ntest_raw_sandbox_result_stays_unverified (__main__.OpenHandsReplayFixtureTest.test_raw_sandbox_result_stays_unverified) ... ok\ntest_timeout_is_censored (__main__.OpenHandsReplayFixtureTest.test_timeout_is_censored) ... ok\ntest_total_timeout_caps_longer_agent_timeout (__main__.OpenHandsReplayFixtureTest.test_total_timeout_caps_longer_agent_timeout) ... ok\ntest_unknown_native_version_is_censored (__main__.OpenHandsReplayFixtureTest.test_unknown_native_version_is_censored) ... ok\ntest_verified_recovery_and_request_contract (__main__.OpenHandsReplayFixtureTest.test_verified_recovery_and_request_contract) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.350s\n\nOK\n",
+      "returncode": 0,
+      "stage": "stage3",
+      "status": "passed",
+      "timeout_seconds": 60
+    },
+    {
+      "elapsed_seconds": 0.206,
+      "name": "cli",
+      "output_tail": "trajectory audit CLI fixture: PASS\n",
+      "returncode": 0,
+      "stage": "shared",
+      "status": "passed",
+      "timeout_seconds": 60
+    },
+    {
+      "elapsed_seconds": 7.939,
+      "name": "science_prefix_restore",
+      "output_tail": "Science/Pi replay adapter fixture: PASS instance=5 action=16 strict=True artifacts=/tmp/trajectory-audit-suite-prswb15t/science_restore\n",
+      "returncode": 0,
+      "stage": "stage1",
+      "status": "passed",
+      "timeout_seconds": 1300
+    }
+  ],
+  "schema_version": "trajectory-audit-test-suite/v1"
+}

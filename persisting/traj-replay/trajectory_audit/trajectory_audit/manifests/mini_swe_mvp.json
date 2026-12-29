@@ -1,0 +1,104 @@
+{
+  "schema_version": "trajectory-audit-mini-swe-mvp-manifest/v1",
+  "name": "mini_swe_round2_mvp",
+  "description": "Ten original AgentCompass round2 mini-swe trajectories selected for the stage-two audit MVP.",
+  "source_root": "/mnt/shared-storage-user/steai-share/zhuxinnan/AgentCompass/results/swe-gym-rjob/qwen35-4b-swegym-full-vllm0271-required-c30/swe_gym/Qwen3.5-4B/round2/details",
+  "source_run": "qwen35-4b-swegym-full-vllm0271-required-c30/Qwen3.5-4B/round2",
+  "expected_count": 10,
+  "category_counts": {
+    "original_failure": 6,
+    "original_pass": 4
+  },
+  "samples": [
+    {
+      "selection_index": 0,
+      "category": "original_failure",
+      "task_id": "bokeh__bokeh-12779",
+      "file": "bokeh__bokeh-12779_all.json",
+      "correct": false,
+      "minimum_replayable_batches": 22,
+      "sha256": "30cd93a2d74f7d09818cabebb0d8d324837dc110fe6ccdd0e6b8cd67aa2225fb"
+    },
+    {
+      "selection_index": 1,
+      "category": "original_failure",
+      "task_id": "conan-io__conan-10812",
+      "file": "conan-io__conan-10812_all.json",
+      "correct": false,
+      "minimum_replayable_batches": 85,
+      "sha256": "abd5448264790daf32e4672fd4a84a1200767885431d69e920667b9b19397b0e"
+    },
+    {
+      "selection_index": 2,
+      "category": "original_failure",
+      "task_id": "dask__dask-10009",
+      "file": "dask__dask-10009_all.json",
+      "correct": false,
+      "minimum_replayable_batches": 184,
+      "sha256": "2dc4aa5e4b6d79aa067f34d4cb8f04db3a8b4370d4cf941ede39d37991f14098"
+    },
+    {
+      "selection_index": 3,
+      "category": "original_failure",
+      "task_id": "iterative__dvc-10277",
+      "file": "iterative__dvc-10277_all.json",
+      "correct": false,
+      "minimum_replayable_batches": 210,
+      "sha256": "197b15c257b4d3d9294920516352b6bc63a33eab3b71611c565feaaa70190e88"
+    },
+    {
+      "selection_index": 4,
+      "category": "original_failure",
+      "task_id": "pandas-dev__pandas-47273",
+      "file": "pandas-dev__pandas-47273_all.json",
+      "correct": false,
+      "minimum_replayable_batches": 68,
+      "sha256": "89152a6442be66830a4cf56073ffd5936a60850c36d48da2db2a7b9632af455d"
+    },
+    {
+      "selection_index": 5,
+      "category": "original_failure",
+      "task_id": "Project-MONAI__MONAI-1010",
+      "file": "Project-MONAI__MONAI-1010_all.json",
+      "correct": false,
+      "minimum_replayable_batches": 49,
+      "sha256": "9508ea8aa0da0d052ce5a6c2dd5486df5f307375109900c3ac398dc81234a214"
+    },
+    {
+      "selection_index": 6,
+      "category": "original_pass",
+      "task_id": "bokeh__bokeh-13289",
+      "file": "bokeh__bokeh-13289_all.json",
+      "correct": true,
+      "minimum_replayable_batches": 45,
+      "sha256": "f0a6e015075b47bee1f35a273aeb88e2f8fd3be51622e0fc38894748e3e891c3"
+    },
+    {
+      "selection_index": 7,
+      "category": "original_pass",
+      "task_id": "conan-io__conan-10686",
+      "file": "conan-io__conan-10686_all.json",
+      "correct": true,
+      "minimum_replayable_batches": 85,
+      "sha256": "7247641716cba95cf1311e3fe8e717733d329f32fb0c2e63c0e5a755978d4185"
+    },
+    {
+      "selection_index": 8,
+      "category": "original_pass",
+      "task_id": "dask__dask-10042",
+      "file": "dask__dask-10042_all.json",
+      "correct": true,
+      "minimum_replayable_batches": 102,
+      "sha256": "bca28666cc4f7b84c8be66b58085e52a350890c1a69f63e904f7f64df70f0aad"
+    },
+    {
+      "selection_index": 9,
+      "category": "original_pass",
+      "task_id": "iterative__dvc-10218",
+      "file": "iterative__dvc-10218_all.json",
+      "correct": true,
+      "minimum_replayable_batches": 56,
+      "sha256": "3424c71445acf631d6fbc702128056563d9e8c83247501f5c571c925399bba20"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trajectory-audit"
+version = "0.1.0"
+description = "Active, replay-backed auditing for heterogeneous agent trajectories"
+readme = "trajectory_audit/README.md"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6"]
+
+[project.scripts]
+trajectory-audit = "trajectory_audit.cli:main"
+trajectory-audit-dashboard = "trajectory_audit.dashboard.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["trajectory_audit*"]
+
+[tool.setuptools.package-data]
+trajectory_audit = [
+  "manifests/*",
+  "manifests/profiles/*",
+  "reports/*",
+  "runtime/*.ts",
+  "dashboard/static/*",
+  "skill/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

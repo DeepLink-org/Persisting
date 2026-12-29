@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查看轨迹审计的最新运行、原始轨迹、配对回放与验证证据。">
+  <meta name="color-scheme" content="light"><title>Trajectory Audit · 运行观察台</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#workspace">跳转到运行结果</a>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-mark">⌁</span><span>Trajectory<span class="brand-sub">AUDIT OBSERVATORY</span></span></a>
+  <div class="side-heading">运行记录 <span id="run-count">—</span></div>
+  <button id="latest-button" class="latest-button"><span>◉</span> 最新一次 run <span>↗</span></button>
+  <nav id="run-list" aria-label="运行记录"><div class="side-empty">正在读取运行记录…</div></nav>
+  <div class="side-footer"><span class="live-dot"></span> 只读观察台<br><span>每 30 秒同步运行结果</span></div>
+</aside>
+<main id="workspace">
+  <header class="topbar"><div><span class="eyebrow">EXPERIMENT WORKSPACE</span><span class="top-context">轨迹审计 / 运行结果</span></div><div class="refresh-area"><span id="sync-state" role="status">连接中</span><button id="refresh" class="button subtle">↻ <span>刷新</span></button></div></header>
+  <div id="error" class="error-banner" role="alert" hidden></div>
+  <section class="run-heading"><div><div class="title-row"><h1>运行观察台</h1><span id="latest-badge" class="badge green" hidden>最新 RUN</span></div><p id="run-name" class="mono muted">正在加载…</p></div><div id="run-dates" class="run-dates"></div></section>
+  <section id="stats" class="stats" aria-label="运行概览"></section>
+  <section id="findings" class="findings" aria-label="验证结果"></section>
+  <section class="explorer">
+    <div class="case-panel panel"><div class="panel-heading"><h2>轨迹</h2><span id="case-count" class="muted"></span></div>
+      <div class="case-controls"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索任务或轨迹 ID" aria-label="搜索任务或轨迹 ID"></label><label class="sr-only" for="filter">轨迹筛选</label><select id="filter"><option value="all">全部轨迹</option><option value="replay_passed">回放验证通过</option><option value="baseline_passed">原始轨迹成功</option><option value="verified">已完成验证的回放</option><option value="unverified">回放无有效结论</option><option value="budget">审计预算耗尽</option></select></div>
+      <div id="case-list" class="case-list" aria-label="轨迹列表"></div>
+    </div>
+    <section class="detail-panel panel" aria-label="轨迹详情" id="detail"><div class="empty">选择一条轨迹查看证据。</div></section>
+  </section>
+  <footer class="page-footer"><span>结果依据：审计状态、验证器证据与严格配对协议</span><span>时间显示为香港时间 UTC+8</span></footer>
+</main>
+</body>
+</html>

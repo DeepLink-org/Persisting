@@ -1,0 +1,84 @@
+{
+  "schema_version": "scientific-interface-checks/v1",
+  "results": [
+    {
+      "name": "scientific_contract",
+      "returncode": 0,
+      "elapsed_seconds": 0.204,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.013s\n\nOK\n"
+    },
+    {
+      "name": "config",
+      "returncode": 0,
+      "elapsed_seconds": 0.132,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.007s\n\nOK\n"
+    },
+    {
+      "name": "sdk",
+      "returncode": 0,
+      "elapsed_seconds": 0.21,
+      "output": "trajectory audit SDK fixture: PASS\n"
+    },
+    {
+      "name": "normalizers",
+      "returncode": 0,
+      "elapsed_seconds": 0.149,
+      "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.011s\n\nOK\n"
+    },
+    {
+      "name": "store",
+      "returncode": 0,
+      "elapsed_seconds": 1.245,
+      "output": "trajectory audit store fixture: PASS\n"
+    },
+    {
+      "name": "exporter",
+      "returncode": 0,
+      "elapsed_seconds": 0.156,
+      "output": "trajectory audit exporter fixture: PASS\n"
+    },
+    {
+      "name": "pi_rpc",
+      "returncode": 0,
+      "elapsed_seconds": 0.5,
+      "output": "trajectory audit Pi RPC fixture: PASS\n"
+    },
+    {
+      "name": "supervisor_state",
+      "returncode": 0,
+      "elapsed_seconds": 0.182,
+      "output": "trajectory audit Supervisor state fixture: PASS\n"
+    },
+    {
+      "name": "mini_swe_replay",
+      "returncode": 0,
+      "elapsed_seconds": 0.973,
+      "output": "mini-swe SandboxReplay adapter fixture: PASS\n"
+    },
+    {
+      "name": "openhands_db",
+      "returncode": 0,
+      "elapsed_seconds": 0.516,
+      "output": "test_config_descriptor_hashes_params_instead_of_persisting_them (__main__.OpenHandsDatabaseFixtureTest.test_config_descriptor_hashes_params_instead_of_persisting_them) ... ok\ntest_missing_mapping_and_duplicate_ids_fail_atomically (__main__.OpenHandsDatabaseFixtureTest.test_missing_mapping_and_duplicate_ids_fail_atomically) ... ok\ntest_preflight_and_unresolved_example_are_explicit (__main__.OpenHandsDatabaseFixtureTest.test_preflight_and_unresolved_example_are_explicit) ... ok\ntest_query_is_rejected_before_mutation (__main__.OpenHandsDatabaseFixtureTest.test_query_is_rejected_before_mutation) ... ok\ntest_streaming_read_only_export_has_no_database_url (__main__.OpenHandsDatabaseFixtureTest.test_streaming_read_only_export_has_no_database_url) ... ok\ntest_raw_sandbox_result_stays_unverified (__main__.OpenHandsReplayFixtureTest.test_raw_sandbox_result_stays_unverified) ... ok\ntest_timeout_is_censored (__main__.OpenHandsReplayFixtureTest.test_timeout_is_censored) ... ok\ntest_total_timeout_caps_longer_agent_timeout (__main__.OpenHandsReplayFixtureTest.test_total_timeout_caps_longer_agent_timeout) ... ok\ntest_unknown_native_version_is_censored (__main__.OpenHandsReplayFixtureTest.test_unknown_native_version_is_censored) ... ok\ntest_verified_recovery_and_request_contract (__main__.OpenHandsReplayFixtureTest.test_verified_recovery_and_request_contract) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.351s\n\nOK\n"
+    },
+    {
+      "name": "cli",
+      "returncode": 0,
+      "elapsed_seconds": 0.385,
+      "output": "trajectory audit CLI fixture: PASS\n{\"command\":\"db-export\",\"event\":\"command_started\",\"pid\":48,\"recorded_at\":\"2026-09-15T07:11:44.774256+00:00\",\"schema_version\":\"trajectory-audit-progress/v1\"}\n{\"event\":\"db_export_started\",\"pid\":48,\"recorded_at\":\"2026-09-15T07:11:44.774302+00:00\",\"schema_version\":\"trajectory-audit-progress/v1\"}\n{\"event\":\"db_export_completed\",\"ok\":true,\"pid\":48,\"recorded_at\":\"2026-09-15T07:11:44.775479+00:00\",\"rows\":1,\"schema_version\":\"trajectory-audit-progress/v1\"}\n{\"command\":\"db-export\",\"elapsed_seconds\":0.001,\"event\":\"command_completed\",\"exit_code\":0,\"pid\":48,\"recorded_at\":\"2026-09-15T07:11:44.775513+00:00\",\"schema_version\":\"trajectory-audit-progress/v1\"}\n{\"command\":\"preflight\",\"event\":\"command_started\",\"pid\":48,\"recorded_at\":\"2026-09-15T07:11:44.779756+00:00\",\"schema_version\":\"trajectory-audit-progress/v1\"}\n{\"event\":\"preflight_started\",\"pid\":48,\"recorded_at\":\"2026-09-15T07:11:44.779854+00:00\",\"schema_version\":\"trajectory-audit-progress/v1\",\"stage\":\"openhands\"}\n{\"event\":\"preflight_completed\",\"exit_code\":4,\"ok\":false,\"pid\":48,\"recorded_at\":\"2026-09-15T07:11:44.780236+00:00\",\"schema_version\":\"trajectory-audit-progress/v1\",\"stage\":\"openhands\"}\n{\"command\":\"preflight\",\"elapsed_seconds\":0.001,\"event\":\"command_completed\",\"exit_code\":4,\"pid\":48,\"recorded_at\":\"2026-09-15T07:11:44.780264+00:00\",\"schema_version\":\"trajectory-audit-progress/v1\"}\n"
+    }
+  ],
+  "counts": {
+    "total": 11,
+    "passed": 11
+  },
+  "additional_checks": {
+    "sandbox_replay_mini_runner_tests": {
+      "passed": 2
+    },
+    "swe_evaluator_fallback": "passed_missing_failed_passed",
+    "pi_native_extension_loader": "passed_six_tools",
+    "python_compileall": "passed",
+    "git_diff_check": "passed"
+  }
+}

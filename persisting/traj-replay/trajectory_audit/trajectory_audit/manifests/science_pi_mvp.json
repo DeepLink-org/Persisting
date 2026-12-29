@@ -1,0 +1,255 @@
+{
+  "schema_version": "trajectory-audit-mvp-manifest/v1",
+  "name": "science_pi_mvp",
+  "description": "Ten ScienceAgentBench Pi trajectories selected for the stage-one closed-loop audit MVP.",
+  "path_base": "repository_root",
+  "expected_count": 10,
+  "category_counts": {
+    "strict_recoverable": 3,
+    "evaluated_non_recovered": 3,
+    "replay_infra_anomaly": 2,
+    "original_pass": 2
+  },
+  "artifacts": {
+    "source": {
+      "path": "my_paper1_online_error_blocking/outputs/pi_sciencebench_checkpointed/verified_pi_minimax-m3_n102_20260730_143646.trajectories.jsonl",
+      "sha256": "4efcb721f9964c989ea7726b593c0d93de3f0bf49557c8125cb78f7494e0fec5",
+      "record_count": 102
+    },
+    "evaluated": {
+      "path": "my_paper1_online_error_blocking/outputs/pi_sciencebench_checkpointed/verified_pi_minimax-m3_n102_20260730_143646.trajectories.evaluated.multi_env.jsonl",
+      "sha256": "81261768c2e046b3f789c85d64f64b7917387bb927301d787257712bc1fa5370",
+      "record_count": 102
+    },
+    "aggregate_summary": {
+      "path": "my_paper1_online_error_blocking/outputs/replay_v4_aggregate_final/summary.json",
+      "sha256": "57469a51f1f69f38f0b14fce041552ab6c8d47d556a17750f7ab8dcf0f15ce40"
+    },
+    "task_outcomes": {
+      "path": "my_paper1_online_error_blocking/outputs/replay_v4_aggregate_final/task_outcomes.jsonl",
+      "sha256": "5c7b06ad79e8906a058a6dac3d5ebe9743122a23b8de20117211b4d7f7212eab"
+    },
+    "boundary_outcomes": {
+      "path": "my_paper1_online_error_blocking/outputs/replay_v4_aggregate_final/boundary_outcomes.jsonl",
+      "sha256": "0a0dcb62c86c2a626bc655f25efaa8d8dabb7f4bc04d721d0e83e224ba33e39e"
+    },
+    "merged_attempts": {
+      "path": "my_paper1_online_error_blocking/outputs/replay_v4_aggregate_final/merged_attempts.jsonl",
+      "sha256": "c95ceb7548ffcfe59682a17046eabf9e1adc521b8a07d038def426272bc603be"
+    }
+  },
+  "samples": [
+    {
+      "selection_index": 0,
+      "instance_id": "5",
+      "task_id": "science_agent_bench_5",
+      "input_index": 4,
+      "source_line": 7,
+      "evaluated_line": 7,
+      "evaluated_record_sha256": "b4e43943cbe159d089cc113ce37e8bdcf4ec9008e440eda405b10656274be53b",
+      "category": "strict_recoverable",
+      "evidence": {
+        "failure_type": "FUNCTION_WRONG",
+        "task_outcomes_line": 4,
+        "strict_stable_actions": [13, 14, 15, 16],
+        "representative_boundary": {
+          "boundary_outcomes_line": 23,
+          "boundary_id": "instance_5_action_16",
+          "valid_rollouts": 3,
+          "strict_rescues": 3,
+          "censored": 0
+        }
+      }
+    },
+    {
+      "selection_index": 1,
+      "instance_id": "10",
+      "task_id": "science_agent_bench_10",
+      "input_index": 9,
+      "source_line": 10,
+      "evaluated_line": 10,
+      "evaluated_record_sha256": "949ecf6e8ac9025817554caf3a8ad90eceaf7baeaf3ae8c21a66f97114bcebfc",
+      "category": "strict_recoverable",
+      "evidence": {
+        "failure_type": "VISUAL_MISMATCH",
+        "task_outcomes_line": 8,
+        "strict_stable_actions": [26],
+        "representative_boundary": {
+          "boundary_outcomes_line": 39,
+          "boundary_id": "instance_10_action_26",
+          "valid_rollouts": 3,
+          "strict_rescues": 2,
+          "censored": 0
+        }
+      }
+    },
+    {
+      "selection_index": 2,
+      "instance_id": "19",
+      "task_id": "science_agent_bench_19",
+      "input_index": 18,
+      "source_line": 17,
+      "evaluated_line": 17,
+      "evaluated_record_sha256": "a23f9db232d366c6cbea6d26f64a1f9672b9ed9d06bbe5c8165826dfbd672606",
+      "category": "strict_recoverable",
+      "evidence": {
+        "failure_type": "FUNCTION_WRONG",
+        "task_outcomes_line": 12,
+        "strict_stable_actions": [8, 9, 10, 11],
+        "representative_boundary": {
+          "boundary_outcomes_line": 64,
+          "boundary_id": "instance_19_action_11",
+          "valid_rollouts": 3,
+          "strict_rescues": 3,
+          "censored": 0
+        }
+      }
+    },
+    {
+      "selection_index": 3,
+      "instance_id": "13",
+      "task_id": "science_agent_bench_13",
+      "input_index": 12,
+      "source_line": 11,
+      "evaluated_line": 11,
+      "evaluated_record_sha256": "bf324a35aacaf9bf6a6bb41b082112999149bf922acba1a267cf394b50f06718",
+      "category": "evaluated_non_recovered",
+      "evidence": {
+        "failure_type": "PROGRAM_EXCEPTION",
+        "task_outcomes_line": 10,
+        "tested_boundaries": 5,
+        "valid_boundaries": 5,
+        "evaluated_not_rescued_attempts": 5,
+        "censored_attempts": 0
+      }
+    },
+    {
+      "selection_index": 4,
+      "instance_id": "34",
+      "task_id": "science_agent_bench_34",
+      "input_index": 33,
+      "source_line": 31,
+      "evaluated_line": 31,
+      "evaluated_record_sha256": "ec9703f00622036361f43b1d1c88f5fee2e38eb1fb26e423bfa61a3a5e764677",
+      "category": "evaluated_non_recovered",
+      "evidence": {
+        "failure_type": "WRONG_ANSWER",
+        "task_outcomes_line": 21,
+        "tested_boundaries": 5,
+        "valid_boundaries": 5,
+        "evaluated_not_rescued_attempts": 5,
+        "censored_attempts": 0
+      }
+    },
+    {
+      "selection_index": 5,
+      "instance_id": "56",
+      "task_id": "science_agent_bench_56",
+      "input_index": 55,
+      "source_line": 53,
+      "evaluated_line": 53,
+      "evaluated_record_sha256": "20de0d4dc9f7fc46515f90e5460230441b5a0ee53f433dfd49cf0b5810fa65ca",
+      "category": "evaluated_non_recovered",
+      "evidence": {
+        "failure_type": "VISUAL_MISMATCH",
+        "task_outcomes_line": 34,
+        "tested_boundaries": 6,
+        "valid_boundaries": 6,
+        "evaluated_not_rescued_attempts": 6,
+        "censored_attempts": 0
+      }
+    },
+    {
+      "selection_index": 6,
+      "instance_id": "52",
+      "task_id": "science_agent_bench_52",
+      "input_index": 51,
+      "source_line": 57,
+      "evaluated_line": 57,
+      "evaluated_record_sha256": "d9bca0116e2c0a6bb1cecd6429ec9ed131c8f70d91ab8f4f6951f31d26ead500",
+      "category": "replay_infra_anomaly",
+      "evidence": {
+        "failure_type": "ENV_OR_API",
+        "task_outcomes_line": 31,
+        "evaluated_not_rescued_attempts": 7,
+        "censored_attempts": 6,
+        "censored_statuses": {"continuation_timeout": 6},
+        "representative_attempt": {
+          "merged_attempts_line": 167,
+          "boundary_id": "instance_52_action_43",
+          "status": "continuation_timeout",
+          "prefix_complete": true,
+          "continuation_returncode": 143
+        }
+      }
+    },
+    {
+      "selection_index": 7,
+      "instance_id": "78",
+      "task_id": "science_agent_bench_78",
+      "input_index": 77,
+      "source_line": 98,
+      "evaluated_line": 98,
+      "evaluated_record_sha256": "c1a3850be42c03c16af9fb63eda9e17258fd6b965e694dac9eeb93b095a3c8f5",
+      "category": "replay_infra_anomaly",
+      "evidence": {
+        "failure_type": "WRONG_ANSWER",
+        "task_outcomes_line": 49,
+        "original_timed_out": true,
+        "original_returncode": 143,
+        "evaluated_not_rescued_attempts": 7,
+        "censored_attempts": 13,
+        "censored_statuses": {"prefix_failed": 9, "runner_error": 4},
+        "representative_attempts": [
+          {
+            "merged_attempts_line": 291,
+            "boundary_id": "instance_78_action_97",
+            "status": "prefix_failed",
+            "prefix_complete": false
+          },
+          {
+            "merged_attempts_line": 522,
+            "boundary_id": "instance_78_action_95",
+            "status": "runner_error"
+          }
+        ]
+      }
+    },
+    {
+      "selection_index": 8,
+      "instance_id": "3",
+      "task_id": "science_agent_bench_3",
+      "input_index": 2,
+      "source_line": 1,
+      "evaluated_line": 1,
+      "evaluated_record_sha256": "19aac0b32b174ced33c211c0cb5233f597f1402e632e233c2c07f20bc1fe8f57",
+      "category": "original_pass",
+      "evidence": {
+        "evaluation_status": "evaluated",
+        "is_correct": true,
+        "success_rate": 1,
+        "valid_program": 1,
+        "original_timed_out": false,
+        "original_returncode": 0
+      }
+    },
+    {
+      "selection_index": 9,
+      "instance_id": "6",
+      "task_id": "science_agent_bench_6",
+      "input_index": 5,
+      "source_line": 6,
+      "evaluated_line": 6,
+      "evaluated_record_sha256": "5f8e85115de6f49b043ad6f7d30ce9964fcf1f11e91a648027c5bb410acee353",
+      "category": "original_pass",
+      "evidence": {
+        "evaluation_status": "evaluated",
+        "is_correct": true,
+        "success_rate": 1,
+        "valid_program": 1,
+        "original_timed_out": false,
+        "original_returncode": 0
+      }
+    }
+  ]
+}
