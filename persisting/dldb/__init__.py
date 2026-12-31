@@ -5,6 +5,7 @@ from dldb.session import HEARTBEAT_INTERVAL_UNSET
 
 if TYPE_CHECKING:
     from dldb.doris.session import DorisSession
+    from dldb.starrocks.session import StarRocksSession
     from dldb.session import LanceSession
 
 
@@ -16,10 +17,11 @@ def connect(
     model=None,
     heartbeat_interval_s=HEARTBEAT_INTERVAL_UNSET,
     **kwargs,
-) -> Union["LanceSession", "DorisSession"]:
+) -> Union["LanceSession", "DorisSession", "StarRocksSession"]:
     import atexit
 
     from dldb.doris.config import DorisConnectionConfig, is_doris_uri
+    from dldb.starrocks.config import StarRocksConnectionConfig, is_starrocks_uri
     from dldb.instrumentation import instrument_session
 
     assert not use_memory_queue, "memory queue not supported, will support later"
@@ -35,7 +37,29 @@ def connect(
     if not db_name:
         raise ValueError("db_name cannot be empty")
 
+    env_starrocks_uri = os.environ.get("DLDB_STARROCKS_URI", "").strip()
     env_doris_uri = os.environ.get("DLDB_DORIS_URI", "").strip()
+    if is_starrocks_uri(db_name) or (env_starrocks_uri and not is_doris_uri(db_name)):
+        from dldb.starrocks.session import StarRocksSession
+
+        starrocks_cfg = (
+            StarRocksConnectionConfig.from_uri(db_name)
+            if is_starrocks_uri(db_name)
+            else StarRocksConnectionConfig.from_env_override(env_starrocks_uri, db_name)
+        )
+        session = StarRocksSession(
+            starrocks_config=starrocks_cfg,
+            raw_db_name=db_name,
+            use_memory_queue=use_memory_queue,
+            flush_every=flush_every,
+            storage_options=storage_options,
+            model=model,
+            **kwargs,
+        )
+        instrument_session(session)
+        atexit.register(session.shutdown)
+        return session
+
     if is_doris_uri(db_name) or env_doris_uri:
         from dldb.doris.session import DorisSession
 
