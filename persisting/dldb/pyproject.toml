@@ -37,5 +37,5 @@ Repository = "https://github.com/DeepLink-org/Persisting"
 # Install from this directory: `pip install -e ./persisting/dldb`
 # Maps the top-level import name `dldb` to the files in this folder.
 [tool.setuptools]
-packages = ["dldb", "dldb.doris", "dldb.starrocks"]
-package-dir = {"dldb" = ".", "dldb.doris" = "doris", "dldb.starrocks" = "starrocks"}
+packages = ["dldb", "dldb.olap", "dldb.doris", "dldb.starrocks"]
+package-dir = {"dldb" = ".", "dldb.olap" = "olap", "dldb.doris" = "doris", "dldb.starrocks" = "starrocks"}
